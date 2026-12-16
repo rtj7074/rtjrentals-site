@@ -1,0 +1,1581 @@
+{
+  "brand": {
+    "name": "RTJ Rentals",
+    "tagline": "Where Every Stay Feels Like Home",
+    "phone": "770-990-7672",
+    "phoneHref": "tel:+17709907672",
+    "email": "info@rtjrentals.com",
+    "logo": "/assets/images/logo.jpeg",
+    "copyrightYear": 2026,
+    "hospitable": {
+      "bookingSiteUuid": "9acee6b6-e752-42b8-b952-005d8716ec33",
+      "bookingTheme": "city",
+      "searchAllId": "477ddad8-e97c-49e5-a2f0-27248c4654f9",
+      "searchGaId": "07504a14-fbb2-49be-bb78-f9345d26cc03",
+      "searchScId": "ba82591c-420d-43fd-bb6d-ac88e60d27b8"
+    },
+    "reviewSummary": {
+      "averageRating": 4.67,
+      "totalReviews": 252
+    }
+  },
+  "properties": [
+    {
+      "wpId": 19242,
+      "hospitableId": "1580930",
+      "slug": "extended-stay-furnished-condo-rock-hill-sc-45",
+      "title": "Extended-Stay Furnished Condo - Rock Hill, SC (45)",
+      "beds": 2,
+      "baths": 1,
+      "type": "Condo",
+      "city": "Rock Hill",
+      "state": "South Carolina",
+      "market": "Rock Hill / Charlotte, SC",
+      "marketKey": "sc",
+      "description": "Look no further, this quaint, modern, family friendly, cozy, bright, naturally lit home-away-from-home has all the bells and whistles. Located half a mile from I-77, 21 miles from downtown Charlotte, 23 miles away from Charlotte Douglas International airport, and only 10 miles from Carowinds Amusement Park. This walk-up condo is centrally located less than a mile from grocery stores, drug stores, fast food, restaurants, fuel stations and medical center.",
+      "features": [
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Central air conditioning",
+        "Coffee maker",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Extra pillows and blankets",
+        "Fire extinguisher",
+        "Free parking on premises",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Long term stays allowed",
+        "Microwave",
+        "Oven",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/1.webp",
+        "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/2.webp",
+        "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/3.jpeg",
+        "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/4.webp",
+        "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/5.jpeg",
+        "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/6.jpeg"
+      ],
+      "rating": 4.65,
+      "reviewCount": 51,
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 19682,
+      "hospitableId": "1240816",
+      "slug": "cute-condo-in-rock-hill-49",
+      "title": "Cute Condo in Rock Hill-49",
+      "beds": 2,
+      "baths": 1,
+      "type": "Condo",
+      "city": "Rock Hill",
+      "state": "South Carolina",
+      "market": "Rock Hill / Charlotte, SC",
+      "marketKey": "sc",
+      "description": "Why stay in a hotel? Our condo accommodates up to 6 guests and will make you feel right at home. This quaint, modern, family-friendly, cosy, bright, naturally lit home-away-from-home has all the bells and whistles. It is located half a mile from I-77, 21 miles from downtown Charlotte, 23 miles away from the airport, and only 10 miles from Carowinds Amusement Park. This walk-up condo is centrally located less than a mile from grocery stores, fast food, restaurants and a medical centre.\n\nThe space\nThis is a 2 bedroom/1 bath condo on the second floor. The condo has a king-size and a queen-size bed. The living room also has a sleeper sofa. Our modern, newly renovated Rock Hill, SC condo is located in a peaceful neighbourhood conveniently close to I-77. Lots of dining and shopping options are available just minutes away. For more entertainment, take a stroll through historic downtown Rock Hill; Cherry Park or Riverwalk along the Catawba River. Other local fun and attractions include kayaking and canoeing on the Catawba River, hiking, Carowinds Amusement Park, Cherry Park, Manchester Meadows, Winthrop University, BMX Track, Velodrome and much more.\n\nThe Greater Charlotte Metro area offers many activities just a hop, skip and a jump north on I-77! Close to downtown Charlotte, Panthers Stadium and Charlotte Douglas Airport.\n\nGuest access\nGuests enjoy full access to the entire space.\n\nOther things to note\nThis particular unit is on the second story. You must be able to manage one flight of stairs.",
+      "features": [
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Central air conditioning",
+        "Coffee maker",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Extra pillows and blankets",
+        "Fire extinguisher",
+        "Free parking on premises",
+        "Free street parking",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Long term stays allowed",
+        "Microwave",
+        "Oven",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/cute-condo-in-rock-hill-49/1.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-49/2.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-49/3.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-49/4.webp",
+        "/assets/images/cute-condo-in-rock-hill-49/5.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-49/6.jpeg"
+      ],
+      "rating": 4.63,
+      "reviewCount": 34,
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "11:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "dining_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "balcony",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "laundry_room",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 19715,
+      "hospitableId": "1240820",
+      "slug": "cute-condo-in-rock-hill-53",
+      "title": "Cute Condo in Rock Hill-53",
+      "beds": 2,
+      "baths": 1,
+      "type": "Condo",
+      "city": "Rock Hill",
+      "state": "South Carolina",
+      "market": "Rock Hill / Charlotte, SC",
+      "marketKey": "sc",
+      "description": "Escape to the city of Charlotte and book our family-friendly condo! Our cosy and inviting condo is just half a mile from I-77 and only 23 miles from Charlotte Douglas International Airport, making it the perfect spot for your next vacation. With our home-away-from-home feel, the condo is designed to give you ultimate comfort and relaxation. Plus, with nearby attractions like Carowinds and the NASCAR Hall of Fame, you'll be able to explore, discover and enjoy the area.",
+      "features": [
+        "Bathtub",
+        "Bed linens",
+        "Body soap",
+        "Books and reading material",
+        "Carbon monoxide alarm",
+        "Central air conditioning",
+        "Conditioner",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Extra pillows and blankets",
+        "Fire extinguisher",
+        "Free parking on premises",
+        "Free street parking",
+        "Hair Dryer",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Laundromat nearby",
+        "Long term stays allowed",
+        "Microwave",
+        "Oven",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Shower gel",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/cute-condo-in-rock-hill-53/3.webp",
+        "/assets/images/cute-condo-in-rock-hill-53/2.webp",
+        "/assets/images/cute-condo-in-rock-hill-53/1.webp",
+        "/assets/images/cute-condo-in-rock-hill-53/4.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-53/5.webp",
+        "/assets/images/cute-condo-in-rock-hill-53/6.jpeg"
+      ],
+      "rating": 4.61,
+      "reviewCount": 31,
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "dining_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 19812,
+      "hospitableId": "1240814",
+      "slug": "cute-condo-in-rock-hill-57",
+      "title": "Cute Condo in Rock Hill-57",
+      "beds": 2,
+      "baths": 1,
+      "type": "Condo",
+      "city": "Rock Hill",
+      "state": "South Carolina",
+      "market": "Rock Hill / Charlotte, SC",
+      "marketKey": "sc",
+      "description": "Look no further, this quaint, modern, family friendly and cozy home-away-from-home has all the bells and whistles.\n\nLocated half a mile from I-77, 21 miles from downtown Charlotte, 23 miles away from Charlotte Douglas International airport, and only 10 miles from Carowinds Amusement Park.\n\nThis walk-up condo is centrally located less than a mile from grocery stores, drug stores, fast food, restaurants, fuel stations and medical center.",
+      "features": [
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Central air conditioning",
+        "Coffee maker",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Extra pillows and blankets",
+        "Fire extinguisher",
+        "First aid kit",
+        "Free parking on premises",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Long term stays allowed",
+        "Microwave",
+        "Oven",
+        "Pets allowed",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/cute-condo-in-rock-hill-57/1.webp",
+        "/assets/images/cute-condo-in-rock-hill-57/2.webp",
+        "/assets/images/cute-condo-in-rock-hill-57/3.webp",
+        "/assets/images/cute-condo-in-rock-hill-57/4.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-57/5.jpeg",
+        "/assets/images/cute-condo-in-rock-hill-57/6.jpeg"
+      ],
+      "rating": 4.79,
+      "reviewCount": 56,
+      "maxGuests": 5,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 19831,
+      "hospitableId": "1240660",
+      "slug": "adams-apts-5-mins-to-atl-unit-3a",
+      "title": "Adams Apts | 5 Mins to ATL | Unit 3A",
+      "beds": 2,
+      "baths": 1,
+      "type": "Apartment",
+      "city": "College Park",
+      "state": "Georgia",
+      "market": "Atlanta Airport, GA",
+      "marketKey": "ga",
+      "description": "Cute Apartment near the Airport. Minutes from the airport. Close to Downtown Atlanta(20 mins), The Mercedes-Benz Stadium(15 mins).Long Term Bookings AVAILABLE - GET MORE discounts! Send us a message\n\nThe space\n\nThe apartment is on the second story of a lovely brick duplex. There are 2 bedrooms and 1 bath.\n\nGuest access\n\nGuests will have full access to the entire upper floor of the duplex.\n\nOther things to note\n\nParties and large social gatherings are prohibited from this location. All unauthorized events will result in the cancellation of your reservation, and no refunds offered.Therefore, when booking please provide an accurate guest count. Also acknowledge, that there is a $20 fee for each additional guest per day.Smoking of any substance is prohibited inside the home. Please utilize the outdoor areas. Tampering and/or disarming the smoke alarm is also in violation of house policy and may result in the cancellation of your reservation, no refund is offered.",
+      "features": [
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Ceiling fan",
+        "Central air conditioning",
+        "Central heating",
+        "Coffee",
+        "Coffee maker",
+        "Cooking basics",
+        "Dedicated workspace",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Fire extinguisher",
+        "Free dryer - In unit",
+        "Free parking on premises",
+        "Free street parking",
+        "Free washer - In unit",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Laundromat nearby",
+        "Long term stays allowed",
+        "Luggage dropoff allowed",
+        "Microwave",
+        "Oven",
+        "Pets allowed",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Shared backyard - Not fully fenced",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Wifi",
+        "Wine glasses"
+      ],
+      "photos": [
+        "/assets/images/adams-apts-5-mins-to-atl-unit-3a/1.webp",
+        "/assets/images/adams-apts-5-mins-to-atl-unit-3a/2.jpeg",
+        "/assets/images/adams-apts-5-mins-to-atl-unit-3a/3.jpeg",
+        "/assets/images/adams-apts-5-mins-to-atl-unit-3a/4.webp",
+        "/assets/images/adams-apts-5-mins-to-atl-unit-3a/5.jpeg",
+        "/assets/images/adams-apts-5-mins-to-atl-unit-3a/6.webp"
+      ],
+      "rating": 4.67,
+      "reviewCount": 20,
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "patio",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "laundry_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "backyard",
+          "beds": [],
+          "private": false
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "dining_room",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 19867,
+      "hospitableId": "1240662",
+      "slug": "mins-to-airport-extended-stay-9a",
+      "title": "Mins to Airport | Extended Stay | 9A",
+      "beds": 2,
+      "baths": 1,
+      "type": "Apartment",
+      "city": "College Park",
+      "state": "Georgia",
+      "market": "Atlanta Airport, GA",
+      "marketKey": "ga",
+      "description": "Stay at this cosy and comfortable 2-bedroom, 1-bathroom apartment located in the heart of College Park, just minutes away from the Hartsfield-Jackson Atlanta International Airport.The living area is perfect for relaxing with a comfortable sofa and a flat-screen TV, while the fully equipped kitchen has everything you need to prepare a delicious meal during your stay.",
+      "features": [
+        "Air conditioning",
+        "Carbon monoxide alarm",
+        "Cooking basics",
+        "Dedicated workspace",
+        "Dryer",
+        "Essentials",
+        "Fire extinguisher",
+        "Free parking on premises",
+        "Hair Dryer",
+        "Hangers",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Long term stays allowed",
+        "Luggage dropoff allowed",
+        "Pets allowed",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Towels, bed sheets, soap & toilet paper",
+        "TV",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/mins-to-airport-extended-stay-9a/1.webp",
+        "/assets/images/mins-to-airport-extended-stay-9a/2.webp",
+        "/assets/images/mins-to-airport-extended-stay-9a/3.webp",
+        "/assets/images/mins-to-airport-extended-stay-9a/4.jpeg",
+        "/assets/images/mins-to-airport-extended-stay-9a/5.jpeg",
+        "/assets/images/mins-to-airport-extended-stay-9a/6.webp"
+      ],
+      "rating": 4.41,
+      "reviewCount": 16,
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 20060,
+      "hospitableId": "1343780",
+      "slug": "monthly-stays-pine-ln-extended-stay",
+      "title": "Monthly Stays @ Pine Ln - Extended Stay",
+      "beds": 3,
+      "baths": 2,
+      "type": "Condo",
+      "city": "Douglasville",
+      "state": "Georgia",
+      "market": "Atlanta Airport, GA",
+      "marketKey": "ga",
+      "description": "Welcome to our lovely 3 bedroom, 2 bathroom home in Douglasville, GA! Perfect for families, friends, or colleagues, our spacious and fully equipped home offers a comfortable and convenient stay.We strive to make your stay as comfortable and enjoyable as possible, so please don't hesitate to contact us with any questions or concerns. We hope to welcome you soon to our cosy and inviting home in Douglasville!\n\nThe space\n\nThe master bedroom features a King-size bed, a walk-in closet, and an en-suite bathroom. The second and third bedrooms both have comfortable queen-size beds. All bedrooms have plenty of storage space and cosy linens.Relax in the cosy living room with a large flat-screen TV, or whip up a delicious meal in the fully stocked kitchen, complete with all appliances and cookware. Enjoy meals together in the dining area, which seats four, or take it outside to the furnished patio and enjoy the fresh air.Our home is in a quiet residential neighbourhood, yet only a short drive from a variety of restaurants, shopping, and entertainment options. Downtown Atlanta is just a 30-minute drive away, so you can easily explore all the city has to offer. It's also 20 minutes to the popular theme park, Six-Flags over Georgia.",
+      "features": [
+        "Bathtub",
+        "Bed linens",
+        "Blender",
+        "Body soap",
+        "Books and reading material",
+        "Carbon monoxide alarm",
+        "Ceiling fan",
+        "Central air conditioning",
+        "Central heating",
+        "Cleaning available during stay",
+        "Cleaning products",
+        "Coffee",
+        "Coffee maker: Keurig coffee machine",
+        "Conditioner",
+        "Cooking basics",
+        "Dedicated workspace",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Essentials",
+        "Ethernet connection",
+        "Extra pillows and blankets",
+        "Fire extinguisher",
+        "Free dryer - In unit",
+        "Free parking on premises",
+        "Free street parking",
+        "Free washer - In unit",
+        "Freezer",
+        "Frigidaire stainless steel electric stove",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Laundromat nearby",
+        "Long term stays allowed",
+        "Luggage dropoff allowed",
+        "Microwave",
+        "Outdoor dining area",
+        "Outdoor furniture",
+        "Pets allowed",
+        "Private backyard - Not fully fenced",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Shower gel",
+        "Smart lock",
+        "Smoke alarm",
+        "Stainless steel oven",
+        "Towels, bed sheets, soap & toilet paper",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/monthly-stays-pine-ln-extended-stay/1.webp",
+        "/assets/images/monthly-stays-pine-ln-extended-stay/2.jpeg",
+        "/assets/images/monthly-stays-pine-ln-extended-stay/3.webp",
+        "/assets/images/monthly-stays-pine-ln-extended-stay/4.jpeg",
+        "/assets/images/monthly-stays-pine-ln-extended-stay/5.jpeg",
+        "/assets/images/monthly-stays-pine-ln-extended-stay/6.jpeg"
+      ],
+      "rating": 5,
+      "reviewCount": 14,
+      "maxGuests": 8,
+      "totalBeds": 4,
+      "checkin": "15:00",
+      "checkout": "11:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "patio",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "dining_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "workspace",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "laundry_room",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 20293,
+      "hospitableId": "1240664",
+      "slug": "4-bedrooms-near-the-atlanta-airport",
+      "title": "4 Bedrooms near the Atlanta Airport",
+      "beds": 4,
+      "baths": 2,
+      "type": "Apartment",
+      "city": "College Park",
+      "state": "Georgia",
+      "market": "Atlanta Airport, GA",
+      "marketKey": "ga",
+      "description": "Spend your time in Atlanta in the comfort of these two beautiful, spacious Apartments located conveniently near the Atlanta Airport. Each Apartment includes two bedrooms, one bathroom, and a full kitchen, allowing you to feel right at home. Ideal for large groups or families, the two Apartments are side by side, conveniently allowing you to access both at the same time. Reserve now and enjoy a relaxing and pleasant stay in these two luxurious Apartments.",
+      "features": [
+        "Backyard",
+        "Bed linens",
+        "Body soap",
+        "Carbon monoxide alarm",
+        "Ceiling fan",
+        "Central air conditioning",
+        "Central heating",
+        "Cleaning available during stay",
+        "Coffee",
+        "Coffee maker",
+        "Cooking basics",
+        "Dedicated workspace",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Fire extinguisher",
+        "First aid kit",
+        "Free dryer - In unit",
+        "Free parking on premises",
+        "Free street parking",
+        "Free washer - In unit",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Laundromat nearby",
+        "Long term stays allowed",
+        "Luggage dropoff allowed",
+        "Microwave",
+        "Oven",
+        "Pets allowed",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Wifi",
+        "Wine glasses"
+      ],
+      "photos": [
+        "/assets/images/4-bedrooms-near-the-atlanta-airport/1.webp",
+        "/assets/images/4-bedrooms-near-the-atlanta-airport/2.webp",
+        "/assets/images/4-bedrooms-near-the-atlanta-airport/3.webp",
+        "/assets/images/4-bedrooms-near-the-atlanta-airport/4.webp",
+        "/assets/images/4-bedrooms-near-the-atlanta-airport/5.webp",
+        "/assets/images/4-bedrooms-near-the-atlanta-airport/6.webp"
+      ],
+      "rating": null,
+      "reviewCount": 0,
+      "maxGuests": 12,
+      "totalBeds": 6,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": []
+    },
+    {
+      "wpId": 20324,
+      "hospitableId": "1240666",
+      "slug": "mins-to-airport-extended-stay-3b",
+      "title": "Mins to Airport | Extended Stay | 3B",
+      "beds": 2,
+      "baths": 1,
+      "type": "Apartment",
+      "city": "College Park",
+      "state": "Georgia",
+      "market": "Atlanta Airport, GA",
+      "marketKey": "ga",
+      "description": "This cozy 2 bedroom 1 bath apartment is located in the heart of College Park, just a short drive from downtown Atlanta. It's the perfect place to stay for business travelers, families, or couples looking for a comfortable and affordable place to stay.\n\nThe apartment is conveniently located near the Georgia Aquarium, the World of Coca-Cola, and Centennial Olympic Park. It's also a short drive from Atlanta International Airport.\n\nBook your stay today and experience all that Atlanta has to offer!",
+      "features": [
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Ceiling fan",
+        "Central air conditioning",
+        "Central heating",
+        "Coffee",
+        "Coffee maker",
+        "Cooking basics",
+        "Dedicated workspace",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Fire extinguisher",
+        "Free dryer - In unit",
+        "Free parking on premises",
+        "Free street parking",
+        "Free washer - In unit",
+        "Hair Dryer",
+        "Hangers",
+        "HDTV with Amazon Prime Video, Chromecast, Disney+, Hulu, Netflix",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Laundromat nearby",
+        "Long term stays allowed",
+        "Luggage dropoff allowed",
+        "Microwave",
+        "Oven",
+        "Pets allowed",
+        "Private entrance",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Room-darkening shades",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Shared backyard - Not fully fenced",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "Wifi",
+        "Wine glasses"
+      ],
+      "photos": [
+        "/assets/images/mins-to-airport-extended-stay-3b/1.webp",
+        "/assets/images/mins-to-airport-extended-stay-3b/2.webp",
+        "/assets/images/mins-to-airport-extended-stay-3b/3.webp",
+        "/assets/images/mins-to-airport-extended-stay-3b/4.webp",
+        "/assets/images/mins-to-airport-extended-stay-3b/5.webp",
+        "/assets/images/mins-to-airport-extended-stay-3b/6.webp"
+      ],
+      "rating": 4.87,
+      "reviewCount": 15,
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": false
+        },
+        {
+          "type": "backyard",
+          "beds": [],
+          "private": false
+        },
+        {
+          "type": "living_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "dining_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "laundry_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "balcony",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 20328,
+      "hospitableId": "1240822",
+      "slug": "suite-14-4-bed-2-bath-condo-suite",
+      "title": "Suite 14 - 4 Bed / 2 Bath - Condo Suite",
+      "beds": 4,
+      "baths": 2,
+      "type": "Condo",
+      "city": "Rock Hill",
+      "state": "South Carolina",
+      "market": "Rock Hill / Charlotte, SC",
+      "marketKey": "sc",
+      "description": "Why stay in a hotel? Stay in our condo and feel at home away from home. This listing is offering you the ability to book two(2) condos where a maximum of 12 people can stay. One condo is on the first floor and the other is on the second floor.\n\nThis is perfect for large groups or families traveling together. Book now!\n\nThe space\nThis listing is for two condos. Each unit will sleep six comfortably. One unit is in the first floor and the 2nd unit is on the second floor. Each condo is approximately 800 sqft.\n\nGuest access\nGuest will have access to both units.\n\nOther things to note\nEach condo has one dedicated parking spot. The building has two visitor parking spots that are on first come first serve basis.",
+      "features": [
+        "Air conditioning",
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Coffee maker",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Fire extinguisher",
+        "Free parking on premises",
+        "Hair Dryer",
+        "Hangers",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Long term stays allowed",
+        "Microwave",
+        "Oven",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "TV",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/suite-14-4-bed-2-bath-condo-suite/1.webp",
+        "/assets/images/suite-14-4-bed-2-bath-condo-suite/2.jpeg",
+        "/assets/images/suite-14-4-bed-2-bath-condo-suite/3.webp",
+        "/assets/images/suite-14-4-bed-2-bath-condo-suite/4.webp",
+        "/assets/images/suite-14-4-bed-2-bath-condo-suite/5.webp",
+        "/assets/images/suite-14-4-bed-2-bath-condo-suite/6.jpeg"
+      ],
+      "rating": 5,
+      "reviewCount": 4,
+      "maxGuests": 12,
+      "totalBeds": 6,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "laundry_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        }
+      ]
+    },
+    {
+      "wpId": 20338,
+      "hospitableId": "1240826",
+      "slug": "suite-15-4-bed-2-bath-cute-condo",
+      "title": "Suite 15 - 4 Bed 2 Bath - Cute Condo",
+      "beds": 4,
+      "baths": 2,
+      "type": "Condo",
+      "city": "Rock Hill",
+      "state": "South Carolina",
+      "market": "Rock Hill / Charlotte, SC",
+      "marketKey": "sc",
+      "description": "Why stay in a hotel? Stay in our condo and feel at home away from home. This listing is offering you the ability to book two condos with a maximum of 12 people can stay.Each condo accommodates up to 6 guests each and will make you feel right at home. This modern, family friendly, cozy home-away-from-home has all the bells and whistles. They are perfect for large groups or families traveling together.\n\nBook now!\n\nThe space\nThis listing is for two condos. Each unit will sleep six comfortably. One unit is in the first floor and the 2nd unit is on the second floor. Each condo is approximately 800 sqft.\n\nGuest access\nGuest will have access to both units.\n\nOther things to note\nEach condo has one dedicated parking spot. The building has two visitor parking spots that are on first come first serve basis.",
+      "features": [
+        "Air conditioning",
+        "Bed linens",
+        "Carbon monoxide alarm",
+        "Coffee maker",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Dishwasher",
+        "Dryer",
+        "Fire extinguisher",
+        "Free parking on premises",
+        "Hair Dryer",
+        "Hangers",
+        "Heating",
+        "Hot water",
+        "Iron",
+        "Kitchen",
+        "Long term stays allowed",
+        "Microwave",
+        "Oven",
+        "Private patio or balcony",
+        "Refrigerator",
+        "Security cameras on property",
+        "Self check-in",
+        "Shampoo",
+        "Smart lock",
+        "Smoke alarm",
+        "Stove",
+        "Towels, bed sheets, soap & toilet paper",
+        "TV",
+        "Washer",
+        "Wifi"
+      ],
+      "photos": [
+        "/assets/images/suite-15-4-bed-2-bath-cute-condo/1.jpeg",
+        "/assets/images/suite-15-4-bed-2-bath-cute-condo/2.webp",
+        "/assets/images/suite-15-4-bed-2-bath-cute-condo/3.webp",
+        "/assets/images/suite-15-4-bed-2-bath-cute-condo/4.jpeg",
+        "/assets/images/suite-15-4-bed-2-bath-cute-condo/5.webp",
+        "/assets/images/suite-15-4-bed-2-bath-cute-condo/6.webp"
+      ],
+      "rating": 5,
+      "reviewCount": 1,
+      "maxGuests": 12,
+      "totalBeds": 6,
+      "checkin": "15:00",
+      "checkout": "10:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": false
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": false
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "king_bed",
+              "quantity": 1
+            }
+          ],
+          "private": false
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": false
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [
+            {
+              "type": "sofa_bed",
+              "quantity": 2
+            }
+          ],
+          "private": false
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "0f3638b8-51fe-435e-b8f1-61262d218488",
+      "source": "Airbnb",
+      "user": "Evans",
+      "rating": 5,
+      "date": "2026-07-01",
+      "property": "Bright, Fully Furnished Condo – Ideal for 30+ Day Rentals & Professionals -45",
+      "text": "Tanya's place was absolutely wonderful. This was my first time staying in an Airbnb, and it truly felt like being at home. The house was clean, comfortable, and had everything I needed for a relaxing stay. Tanya was a great host, and the entire experience exceeded my expectations. I would definitely stay here again and highly recommend this place to anyone looking for a comfortable and welcoming place to stay."
+    },
+    {
+      "id": "1994d0bc-3143-4e16-898d-f328f7f42a52",
+      "source": "Airbnb",
+      "user": "Jeyson",
+      "rating": 5,
+      "date": "2026-05-28",
+      "property": "Mins to Airport | Extended Stay | 9B",
+      "text": "We had an amazing stay at this Airbnb! The place was spotless, cozy, and exactly as described. The host was incredibly welcoming and responsive, making check-in and communication super easy. You can really tell a lot of care went into making guests feel comfortable. We would absolutely stay here again and highly recommend it to anyone visiting the area!"
+    },
+    {
+      "id": "340321f2-9e96-4553-ae9e-b3d0b2aafb56",
+      "source": "Booking.com",
+      "user": "Donee",
+      "rating": 5,
+      "date": "2026-02-19",
+      "property": "Monthly Stays @ Pine Ln - Extended Stay",
+      "text": "I loved the fact the location is literally near everything (the bowling alley, the mall, restaurants, stores). It was very comfortable like very home welcoming. The host was very nice and responsive. Even checked in on my family to see how the stay was going and if we needed anything. We were in the process of moving and needed the place a couple days until our place was ready but I would definitely book again just to do a mini getaway. I loved it here❤️ I literally have nothing bad to say, everything actually met my expectations and beyond honestly."
+    },
+    {
+      "id": "c77ea38e-acce-11ef-b88f-12c2b6e0cd20",
+      "source": "Airbnb",
+      "user": "Joseph",
+      "rating": 5,
+      "date": "2023-10-28",
+      "property": "Bright, Fully Furnished Condo – Ideal for 30+ Day Rentals & Professionals -45",
+      "text": "The Cozy Condo was warm and welcoming, just like the owners! Tanya and Rod were easily accessible and made us feel right at home! Their home is cute, cozy and clean. The beds were extremely comfortable and the kitchen was stocked with everything we needed and more ! We would definitely stay there again and would refer The Cozy Condo to others."
+    },
+    {
+      "id": "dcce22e9-3aaf-497b-9324-4e3f5de8fa5d",
+      "source": "Airbnb",
+      "user": "Irma",
+      "rating": 5,
+      "date": "2026-06-20",
+      "property": "Mins to Airport | Extended Stay | 9A",
+      "text": "Tanya communication and response was everything. She was very helpful to me in many ways. This place is well secured. I like how they had a keypad to enter the building, a ring camera before entering your apartment and of course the keypad to enter the place. I felt very safe. It was very very clean, I loved that it was very spacious and welcoming. Even though you are close to the road the street isn’t busy at all. It was a comfortable stay."
+    },
+    {
+      "id": "90fc0003-ea1e-42cf-8a76-55e378a690f5",
+      "source": "Airbnb",
+      "user": "Jennifer",
+      "rating": 5,
+      "date": "2026-04-05",
+      "property": "Bright, Fully Furnished Condo – Ideal for 30+ Day Rentals & Professionals -45",
+      "text": "Our family stayed while we were competing at a National BMX race at the nearby supercross track. It was the perfect location and the condo offered everything we needed. it was clean and well appointed. We would definitely stay again when we are back for the next race!"
+    },
+    {
+      "id": "6d81b1bd-accf-11ef-b88f-12c2b6e0cd20",
+      "source": "Airbnb",
+      "user": "Cristina",
+      "rating": 5,
+      "date": "2024-04-04",
+      "property": "Mins to Airport | Extended Stay | 9A",
+      "text": "Our stay was just what was needed. Green space, a park in walking distance that my family loved. Quiet neighborhood I felt safe walking day or night. Great location with proximity to a variety of activities/restaurants. Close to the trains ( Marta) and the Airport. The space itself was beautifully decorated, vibrant splashes of color, beautiful art work, clean, with comfortable beds. Overall a very welcoming, relaxing, and light feeling space. Tanya and Rod were very accommodating, and responsive to our questions."
+    },
+    {
+      "id": "1bd762dd-acce-11ef-b88f-12c2b6e0cd20",
+      "source": "Airbnb",
+      "user": "Kim",
+      "rating": 5,
+      "date": "2023-11-06",
+      "property": "Cute Condo in Rock Hill-57",
+      "text": "Great, clean two bedroom unit with own parking spot!! This was the perfect fully equipped home base for two months!! The apartment is cute, with lovely and comfortable furnishings. Tanya is very responsive & took care of any concerns in a quick and timely manner!! Wonderful host & lovely stay!! Thank you!!"
+    },
+    {
+      "id": "64205a59-900a-4bf3-b3f6-7d1da11188f7",
+      "source": "Airbnb",
+      "user": "Diamond",
+      "rating": 5,
+      "date": "2026-04-21",
+      "property": "Adams Apts | 5 Mins to ATL | Unit 3A",
+      "text": "I would definitely book again. It’s close to everything. The host was responsive and very helpful. The house smelt good and it was clean and the beds were soft."
+    },
+    {
+      "id": "205ff859-2cbf-4541-9712-2cef8bc20025",
+      "source": "Airbnb",
+      "user": "Oscar",
+      "rating": 5,
+      "date": "2026-02-20",
+      "property": "Monthly Stays @ Pine Ln - Extended Stay",
+      "text": "Great place to stay and very clean and friendly and very responsive and respectful towards us would recommend to friends"
+    },
+    {
+      "id": "f7c355b6-322a-4115-8034-5116dfe3fb4a",
+      "source": "Airbnb",
+      "user": "Jorge Emanuel",
+      "rating": 5,
+      "date": "2025-05-23",
+      "property": "Bright, Fully Furnished Condo – Ideal for 30+ Day Rentals & Professionals -45",
+      "text": "We rented this Airbnb for our crew working in the area, and it worked out perfectly. The place was clean, comfortable, and had everything our guys needed after long workdays. They really enjoyed staying here and appreciated the quiet and relaxing environment. Would definitely book again for future projects in the area!"
+    },
+    {
+      "id": "a4ae131d-15c9-4c21-b7a7-a5e16bfe902d",
+      "source": "Airbnb",
+      "user": "Cailey",
+      "rating": 5,
+      "date": "2024-12-22",
+      "property": "Monthly Stays @ Pine Ln - Extended Stay",
+      "text": "Rod was absolutely wonderful and so was his home! It was perfect for my family and 8 month old infant! The bedrooms were spacious and beds were extremely comfortable."
+    },
+    {
+      "id": "c3efa2d9-accf-11ef-b88f-12c2b6e0cd20",
+      "source": "Airbnb",
+      "user": "Jemarhi",
+      "rating": 5,
+      "date": "2024-10-09",
+      "property": "Monthly Stays @ Pine Ln - Extended Stay",
+      "text": "Lovely cozy home and close to just about everything you can think of. I absolutely loved the stay here and would definitely recommend staying here."
+    },
+    {
+      "id": "a93c2f55-9a70-4629-aa80-8315ad300d49",
+      "source": "Airbnb",
+      "user": "Ralston",
+      "rating": 5,
+      "date": "2025-02-02",
+      "property": "Monthly Stays @ Pine Ln - Extended Stay",
+      "text": "This is a wonderful home in a great location. Would definitely recommend to others and will stay again."
+    },
+    {
+      "id": "c907ddb8-ab44-4866-9be6-21ffe9c2fcf9",
+      "source": "Airbnb",
+      "user": "Shandria",
+      "rating": 5,
+      "date": "2026-05-24",
+      "property": "Mins to Airport | Extended Stay | 3B",
+      "text": "Enjoyed our stay. Quiet neighborhood, good location and east to find. House was clean and made us feel comfortable. Rod was quick responding to me. Will stay again if we are near that side of Atlanta."
+    },
+    {
+      "id": "1bd77575-acce-11ef-b88f-12c2b6e0cd20",
+      "source": "Airbnb",
+      "user": "Chase",
+      "rating": 5,
+      "date": "2021-10-09",
+      "property": "Cute Condo in Rock Hill-57",
+      "text": "This place is AMAZING! Very clean! Very comfortable! Perfect location! Best BnB I’ve stayed in to date! Upon arrival everything surpassed my expectations! The condo is beautifully decorated and well laid out! Beds were SUPER comfy! Everything was very clean and well kept! But the thing that impressed me the most were the little details provided that made my stay that much easier. I was very busy during my stay so grocery shopping was limited. But little thing like toilet paper, garbage bags, laundry/dish detergent were provided and saved me a trip to the store! Also my circumstances made it to where I really needed to check-in earlier than the standard time. And Tanya accommodated to my needs without hesitation. Tanya’s communication is unmatched! She checked in with me during my stay and made me feel very well taken care of! I will more than likely be back to Rock Hill next year and Tanya will be the first I reach out to! Definitely book this place if you’re going to be coming to SC!"
+    },
+    {
+      "id": "1bd687b4-acce-11ef-b88f-12c2b6e0cd20",
+      "source": "Airbnb",
+      "user": "Nzeadi",
+      "rating": 5,
+      "date": "2019-07-06",
+      "property": "Bright, Fully Furnished Condo – Ideal for 30+ Day Rentals & Professionals -45",
+      "text": "Just book it!! Tanya was able to get us in last minute & this place was wonderful for our family with 2 kiddos under 2yrs. Practically speaking, I love that it was on one floor...but it was so much MORE. Great communication, easy check-in, beautiful decor, updated home, comfy beds & chairs, entire place was clean...clean enough to let a toddler run around, lots of clean towels, had all the kitchen utensils we needed, close to all the areas we wanted to see, safe and quiet neighborhood & we were even welcomed with water and some snacks. It felt so comfortable & homey."
+    },
+    {
+      "id": "aac48824-926c-46a5-9d87-c15eb6213c99",
+      "source": "Airbnb",
+      "user": "Marquis",
+      "rating": 5,
+      "date": "2025-03-03",
+      "property": "Monthly Stays @ Pine Ln - Extended Stay",
+      "text": "Rod was a great host! He was great communicator and very professional! His place was nice and clean! He is a callled a SUPER HOST for a reason!"
+    }
+  ]
+}
