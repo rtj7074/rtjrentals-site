@@ -157,7 +157,7 @@ async function main() {
 
     const c = (p.city || '').toLowerCase();
     const loc = c.includes('douglasville') ? 'douglasville' : (c.includes('rock hill') || p.marketKey === 'sc' ? 'rock-hill' : 'college-park');
-    const minStay = modeMinStay(days);
+    const minStay = loc === 'college-park' ? 3 : modeMinStay(days);
 
     blocked[p.slug] = ranges;
     units.push({
