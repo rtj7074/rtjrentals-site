@@ -735,6 +735,29 @@ const redirectPairs = [
 
 fs.writeFileSync(path.join(dist, '_redirects'), redirectPairs.map(([f, t]) => `${f} ${t} 301`).join('\n') + '\n', 'utf8');
 
+// Apache .htaccess for Bluehost (real HTTP 301s, HTTPS redirect, leaves /CollegePark/ untouched)
+if (!BASE) {
+  const htaccess = [
+    'RewriteEngine On',
+    '',
+    '# Leave separate /CollegePark/ WordPress site and SSL verification untouched',
+    'RewriteRule ^CollegePark(/.*)?$ - [L]',
+    'RewriteRule ^\\.well-known(/.*)?$ - [L]',
+    '',
+    '# Force HTTPS on rtjrentals.com',
+    'RewriteCond %{HTTPS} !=on',
+    'RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]',
+    '',
+    '# 301 redirects from old WordPress URLs & renamed property slugs',
+    ...redirectPairs.map(([from, to]) => {
+      const pattern = from.replace(/^\/+/, '').replace(/\/+$/, '');
+      return `RewriteRule ^${pattern}/?$ ${to} [L,R=301,NE]`;
+    }),
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(dist, '.htaccess'), htaccess, 'utf8');
+}
+
 for (const [from, to] of redirectPairs) {
   const rel = from.replace(/^\/+/, '').replace(/\/+$/, '') + '/index.html';
   writePage(rel, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><title>Redirecting…</title></head><body><p>Redirecting to <a href="${to}">${to}</a>…</p></body></html>`);
