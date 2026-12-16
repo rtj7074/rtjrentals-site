@@ -10,6 +10,10 @@ const ASSET_V = Date.now().toString(36);
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true });
+const availSrc = path.join(root, 'data', 'availability.json');
+if (fs.existsSync(availSrc)) {
+  fs.copyFileSync(availSrc, path.join(dist, 'availability.json'));
+}
 fs.writeFileSync(path.join(dist, '.nojekyll'), '', 'utf8');
 
 const esc = (s = '') =>
@@ -55,7 +59,7 @@ const layout = ({ title, description, canonicalPath = '', activeNav = '', headEx
 <title>${esc(title)} | ${esc(brand.name)}</title>
 <meta name="description" content="${esc(description)}">
 ${BASE ? '<meta name="robots" content="noindex, nofollow">' : (canonicalPath ? `<link rel="canonical" href="https://rtjrentals.com${canonicalPath}">` : '')}
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d45'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23faf8f4'%3ERTJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,7 +70,7 @@ ${headExtra}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/">RTJ <span>Rentals</span></a>
+    <a class="logo" href="/" aria-label="RTJ Rentals"><img src="/assets/images/rtj-logo-color.svg" alt="RTJ Rentals"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/#stays"${activeNav === 'stays' ? ' aria-current="page"' : ''}>Stays</a>
       <a href="/solutions/#corporate"${activeNav === 'corporate' ? ' aria-current="page"' : ''}>Corporate</a>
@@ -90,7 +94,7 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="/">RTJ <span>Rentals</span></a>
+        <a class="logo" href="/" aria-label="RTJ Rentals"><img src="/assets/images/rtj-logo-white.svg" alt="RTJ Rentals"></a>
         <p style="margin-top:12px;">Furnished homes for corporate, relocation, insurance and extended stays in College Park, Douglasville and Rock Hill.</p>
         <p class="foot-rating">&#9733; ${avgRating} &middot; ${totalReviews} verified guest reviews</p>
       </div>
@@ -162,17 +166,17 @@ const orderedProps = [
   ...properties.filter((p) => cityKey(p) === 'rock-hill').sort((a, b) => b.beds - a.beds),
 ];
 
-// 3 clean Location cards for the homepage (Hospitable date/location search filters exact open units)
+// 3 centered Location cards (date-first: picks smallest free home for chosen dates & guests, no unit counts shown)
 const locationCards = [
   {
     cityKey: 'college-park',
     maxBeds: 4,
     href: '/availability-georgia/',
     photo: properties.find((p) => p.slug === '4-bedrooms-near-the-atlanta-airport')?.photos[0] || '',
-    badge: '4 units · 2 to 4 beds',
-    title: 'College Park, GA · Near ATL',
-    sub: '5 minutes from Hartsfield-Jackson Airport',
-    specs: '2-bed apartments & 4-bed suite · Sleeps up to 12',
+    badge: 'Near ATL Airport',
+    title: 'Near the Atlanta airport',
+    sub: 'College Park, GA',
+    specs: 'Furnished 2-bed apartments & 4-bed suites',
     rating: '4.68',
   },
   {
@@ -180,10 +184,10 @@ const locationCards = [
     maxBeds: 4,
     href: '/availability-south-carolina/',
     photo: properties.find((p) => p.slug === 'suite-14-4-bed-2-bath-condo-suite')?.photos[0] || '',
-    badge: '6 units · 2 to 4 beds',
-    title: 'Rock Hill, SC · Charlotte Metro',
-    sub: 'Half a mile from I-77 · 20 mins to Charlotte',
-    specs: '2-bed condos & 4-bed suites · Sleeps up to 12',
+    badge: 'Charlotte Metro',
+    title: 'Rock Hill, SC',
+    sub: 'Half a mile from I-77',
+    specs: 'Furnished 2-bed condos & 4-bed suites',
     rating: '4.72',
   },
   {
@@ -191,21 +195,21 @@ const locationCards = [
     maxBeds: 3,
     href: '/property/monthly-stays-pine-ln-extended-stay/',
     photo: properties.find((p) => p.slug === 'monthly-stays-pine-ln-extended-stay')?.photos[0] || '',
-    badge: 'Private 3-bed home',
+    badge: 'Private home',
     title: 'Douglasville, GA',
-    sub: 'Quiet residential street · Extended-stay ready',
-    specs: '3 bedrooms · 2 baths · Sleeps 8',
+    sub: 'Quiet residential neighborhood',
+    specs: '3 bedrooms · 2 baths · Extended-stay ready',
     rating: '5.0',
   },
 ];
 
 const locationCardHtml = (loc) => `
-        <a class="listing" href="${loc.href}" data-city="${loc.cityKey}" data-beds="${loc.maxBeds}">
+        <a class="listing" href="${loc.href}" data-default-href="${loc.href}" data-img="${loc.photo}" data-city="${loc.cityKey}" data-beds="${loc.maxBeds}">
           <figure><img src="${loc.photo}" alt="${esc(loc.title)}" loading="lazy"><span class="badge">${esc(loc.badge)}</span></figure>
           <div class="l-top"><h3>${esc(loc.title)}</h3><span class="rating">&#9733; ${loc.rating}</span></div>
           <div class="l-sub">${esc(loc.sub)}</div>
           <div class="l-sub">${esc(loc.specs)}</div>
-          <div class="l-price">Pick dates to see open units &middot; <u>check availability</u></div>
+          <div class="l-price">Choose dates to check availability</div>
         </a>`;
 
 writePage('index.html', layout({
@@ -262,12 +266,12 @@ writePage('index.html', layout({
         <a class="cat" href="/solutions/#insurance"><span aria-hidden="true">&#128737;&#65039;</span>Insurance stays</a>
         <a class="cat" href="/solutions/#corporate"><span aria-hidden="true">&#128188;</span>Corporate</a>
       </nav>
-      <div class="listings three">
+      <div class="loc-cards">
         ${locationCards.map(locationCardHtml).join('')}
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;">
-        <p class="count" aria-live="polite" style="margin:0;">Showing 3 of 3 locations (${properties.length} total homes)</p>
-        <a class="link-btn" href="/availability/#browse-all">Or browse all ${properties.length} individual units &rarr;</a>
+        <p class="count" aria-live="polite" style="margin:0;">Showing 3 of 3 locations</p>
+        <a class="link-btn" href="/availability/#browse-all">Or browse all individual homes &rarr;</a>
       </div>
     </div>
   </section>
@@ -476,6 +480,25 @@ for (const p of properties) {
         <small>Instant confirmation via Hospitable Direct</small>
       </aside>
     </div>
+
+    ${(() => {
+      const others = orderedProps.filter((o) => o.slug !== p.slug && o.marketKey === p.marketKey).slice(0, 4);
+      if (!others.length) return '';
+      return `
+    <div class="more-stays">
+      <h2>More stays in ${p.marketKey === 'sc' ? 'Rock Hill, SC' : 'Georgia'}</h2>
+      <div class="listing-stack">
+        ${others.map((o) => `
+          <a class="listing-row" href="/property/${o.slug}/">
+            <img class="listing-thumb" src="${o.photos[0] || ''}" alt="${esc(o.title)}" loading="lazy">
+            <div class="listing-info">
+              <span class="listing-name">${esc(o.title)}</span>
+              <span class="listing-location">${esc(o.city)}, ${o.marketKey === 'sc' ? 'SC' : 'GA'} &middot; ${o.beds} bed${o.beds === 1 ? '' : 's'} &middot; ${o.baths} bath${o.baths === 1 ? '' : 's'}${o.maxGuests ? ` &middot; Sleeps ${o.maxGuests}` : ''}</span>
+            </div>
+          </a>`).join('')}
+      </div>
+    </div>`;
+    })()}
   </div>
 
   <div class="bookbar">
@@ -725,7 +748,7 @@ if (BASE) {
       else if (entry.name.endsWith('.html')) {
         let html = fs.readFileSync(full, 'utf8');
         html = html
-          .replace(/(href|src|results-url)="\/(?!\/)/g, `$1="${BASE}/`)
+          .replace(/(href|src|results-url|data-default-href|data-img)="\/(?!\/)/g, `$1="${BASE}/`)
           .replace(/content="0; url=\/(?!\/)/g, `content="0; url=${BASE}/`)
           .replace(/url\('\/(?!\/)/g, `url('${BASE}/`);
         fs.writeFileSync(full, html, 'utf8');

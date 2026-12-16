@@ -29,76 +29,192 @@ if (menuBtn && navEl) {
   });
 }
 
-// Category filter row
+// Date-first location availability matching (reads real Hospitable availability.json)
+const pillForm = document.getElementById('pill-search');
 const catBtns = Array.from(document.querySelectorAll('.cat[data-filter]'));
-const listings = Array.from(document.querySelectorAll('.listing[data-city]'));
+const locCards = Array.from(document.querySelectorAll('.loc-cards .listing[data-city]'));
 const countEl = document.querySelector('.count');
 
-function applyFilter(filter) {
+let availData = null;
+let availLoaded = false; // Must-fix #1: never claim "available" if fetch failed
+let activeFilter = 'all';
+
+function nextDayIso(iso) {
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return '';
+  d.setDate(d.getDate() + 1);
+  return d.toLocaleDateString('en-CA');
+}
+
+function isUnitFree(slug, checkin, checkout) {
+  const ranges = (availData?.blocked && availData.blocked[slug]) || [];
+  // Overlap test with half-open intervals [start, end)
+  return !ranges.some(([bStart, bEnd]) => checkin < bEnd && checkout > bStart);
+}
+
+function findSmallestFreeUnit(city, checkin, checkout, guests) {
+  if (!availData?.units) return null;
+  const candidates = availData.units
+    .filter((u) => u.city === city && u.maxGuests >= guests)
+    .sort((a, b) => a.maxGuests - b.maxGuests || a.beds - b.beds);
+  return candidates.find((u) => isUnitFree(u.slug, checkin, checkout)) || null;
+}
+
+function renderLocations() {
+  if (!locCards.length) return;
+  const base = pillForm?.dataset.base || '';
+  const checkin = pillForm?.checkin?.value || '';
+  const checkout = pillForm?.checkout?.value || '';
+  const adults = Number(pillForm?.adults?.value || 2);
+  const dated = Boolean(checkin && checkout && checkout > checkin);
+
   let shown = 0;
-  listings.forEach((el) => {
+  locCards.forEach((card) => {
+    const city = card.dataset.city;
+    const maxBeds = Number(card.dataset.beds || 2);
     let match = true;
-    if (filter.startsWith('city:')) {
-      match = el.dataset.city === filter.slice(5);
-    } else if (filter.startsWith('beds:')) {
-      match = Number(el.dataset.beds) >= Number(filter.slice(5));
-    }
-    el.hidden = !match;
+    if (activeFilter.startsWith('city:')) match = city === activeFilter.slice(5);
+    else if (activeFilter.startsWith('beds:')) match = maxBeds >= Number(activeFilter.slice(5));
+    card.hidden = !match;
     if (match) shown++;
-  });
-  catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-  if (countEl) countEl.textContent = `Showing ${shown} of ${listings.length} locations`;
-}
 
-if (catBtns.length && listings.length) {
-  catBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
-  const urlCity = new URLSearchParams(window.location.search).get('city');
-  applyFilter(urlCity ? `city:${urlCity}` : 'all');
-}
+    const img = card.querySelector('figure img');
+    const statusEl = card.querySelector('.l-price');
+    const defaultImg = card.dataset.img;
+    const defaultHref = card.dataset.defaultHref;
 
-// Segmented pill search bar -> routes to market-specific Hospitable search so only matching locations appear
-const pillForm = document.getElementById('pill-search');
-if (pillForm) {
-  pillForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const city = pillForm.city.value;
-    const checkin = pillForm.checkin.value;
-    const checkout = pillForm.checkout.value;
-    const adults = pillForm.adults.value || '2';
-    const base = pillForm.dataset.base || '';
+    card.classList.remove('available', 'booked');
 
-    if (checkin && checkout) {
-      const params = new URLSearchParams({ checkin, checkout, adults });
-      if (city === 'College Park') {
-        // Site 1 (Georgia) widget only has GA properties — never shows Rock Hill, SC
-        window.location.href = `${base}/availability-georgia/?${params.toString()}`;
-        return;
-      }
-      if (city === 'Rock Hill') {
-        // Site 2 (South Carolina) widget only has Rock Hill, SC properties
-        window.location.href = `${base}/availability-south-carolina/?${params.toString()}`;
-        return;
-      }
-      if (city === 'Douglasville') {
-        // Single home in Douglasville — pre-fill its direct Hospitable booking widget directly
-        window.location.href = `${base}/property/monthly-stays-pine-ln-extended-stay/?${params.toString()}`;
-        return;
-      }
-      window.location.href = `${base}/availability/?${params.toString()}`;
+    if (!dated) {
+      // Nice-to-have #4: reset card photo when dates are cleared
+      if (img && defaultImg) img.src = defaultImg;
+      card.href = defaultHref || '#pill-search';
+      card.dataset.needsDates = 'true';
+      if (statusEl) statusEl.innerHTML = 'Choose dates to check availability';
       return;
     }
 
-    // If no dates entered, filter the location cards right below smoothly
+    card.dataset.needsDates = 'false';
+
+    if (!availLoaded) {
+      // Must-fix #1: availability.json failed to load — do NOT claim available
+      if (img && defaultImg) img.src = defaultImg;
+      const params = new URLSearchParams({ checkin, checkout, adults: String(adults) });
+      card.href = `${defaultHref}?${params.toString()}`;
+      if (statusEl) statusEl.innerHTML = 'Check dates on the availability page &rarr;';
+      return;
+    }
+
+    const unit = findSmallestFreeUnit(city, checkin, checkout, adults);
+    if (unit) {
+      card.classList.add('available');
+      const params = new URLSearchParams({ checkin, checkout, adults: String(adults) });
+      card.href = `${base}/property/${unit.slug}/?${params.toString()}`;
+      if (unit.photo && img) img.src = `${base}${unit.photo}`;
+      if (statusEl) statusEl.innerHTML = 'Available for your dates &middot; <u>book now &rarr;</u>';
+    } else {
+      card.classList.add('booked');
+      // Nice-to-have #4: reset photo when booked
+      if (img && defaultImg) img.src = defaultImg;
+      card.href = `${base}/contact/`;
+      if (statusEl) statusEl.innerHTML = 'Booked for these dates &middot; <u>contact us</u>';
+    }
+  });
+
+  catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === activeFilter)));
+  if (countEl) {
+    countEl.textContent = dated
+      ? `Showing ${shown} of ${locCards.length} locations for ${checkin} to ${checkout} (${adults} guests)`
+      : `Showing ${shown} of ${locCards.length} locations`;
+  }
+}
+
+if (pillForm && locCards.length) {
+  // Should-fix #2: set min date dynamically in browser on load
+  const today = new Date().toLocaleDateString('en-CA');
+  pillForm.checkin.min = today;
+  pillForm.checkout.min = nextDayIso(today);
+
+  const syncDates = () => {
+    const ci = pillForm.checkin.value;
+    if (ci) {
+      const next = nextDayIso(ci);
+      pillForm.checkout.min = next;
+      // Nice-to-have #5: clear checkout if on or before checkin
+      if (pillForm.checkout.value && pillForm.checkout.value <= ci) {
+        pillForm.checkout.value = '';
+      }
+    }
+    renderLocations();
+  };
+
+  pillForm.checkin.addEventListener('change', syncDates);
+  pillForm.checkout.addEventListener('change', renderLocations);
+  pillForm.adults.addEventListener('change', renderLocations);
+  pillForm.city.addEventListener('change', () => {
+    const val = pillForm.city.value;
     const mapCity = {
-      Atlanta: 'city:college-park',
       'College Park': 'city:college-park',
       Douglasville: 'city:douglasville',
       'Rock Hill': 'city:rock-hill',
       all: 'all',
     };
-    applyFilter(mapCity[city] || 'all');
+    activeFilter = mapCity[val] || 'all';
+    renderLocations();
+  });
+
+  pillForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = pillForm.city.value;
+    const mapCity = {
+      'College Park': 'city:college-park',
+      Douglasville: 'city:douglasville',
+      'Rock Hill': 'city:rock-hill',
+      all: 'all',
+    };
+    activeFilter = mapCity[val] || 'all';
+    renderLocations();
     document.getElementById('stays')?.scrollIntoView({ behavior: 'smooth' });
   });
+
+  // Clicking a card before picking dates smoothly opens/focuses the check-in date picker
+  locCards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (card.dataset.needsDates === 'true') {
+        e.preventDefault();
+        pillForm.checkin.focus();
+        if (typeof pillForm.checkin.showPicker === 'function') {
+          try { pillForm.checkin.showPicker(); } catch {}
+        }
+        pillForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  catBtns.forEach((btn) => btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    renderLocations();
+  }));
+
+  const urlCity = new URLSearchParams(window.location.search).get('city');
+  if (urlCity) activeFilter = `city:${urlCity}`;
+  renderLocations();
+
+  // Fetch real Hospitable availability.json
+  const base = pillForm.dataset.base || '';
+  fetch(`${base}/availability.json`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+    .then((json) => {
+      if (json && json.blocked && Array.isArray(json.units)) {
+        availData = json;
+        availLoaded = true;
+      }
+      renderLocations();
+    })
+    .catch(() => {
+      availLoaded = false;
+      renderLocations();
+    });
 }
 
 // Property photo dialog

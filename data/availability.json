@@ -1,0 +1,168 @@
+{
+  "updatedAt": "2026-12-16T19:40:04.957Z",
+  "window": [
+    "2026-12-16",
+    "2027-06-14"
+  ],
+  "units": [
+    {
+      "slug": "extended-stay-furnished-condo-rock-hill-sc-45",
+      "title": "Extended-Stay Furnished Condo - Rock Hill, SC (45)",
+      "city": "rock-hill",
+      "beds": 2,
+      "maxGuests": 6,
+      "photo": "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/1.webp"
+    },
+    {
+      "slug": "cute-condo-in-rock-hill-49",
+      "title": "Cute Condo in Rock Hill-49",
+      "city": "rock-hill",
+      "beds": 2,
+      "maxGuests": 6,
+      "photo": "/assets/images/cute-condo-in-rock-hill-49/1.jpeg"
+    },
+    {
+      "slug": "cute-condo-in-rock-hill-53",
+      "title": "Cute Condo in Rock Hill-53",
+      "city": "rock-hill",
+      "beds": 2,
+      "maxGuests": 6,
+      "photo": "/assets/images/cute-condo-in-rock-hill-53/3.webp"
+    },
+    {
+      "slug": "cute-condo-in-rock-hill-57",
+      "title": "Cute Condo in Rock Hill-57",
+      "city": "rock-hill",
+      "beds": 2,
+      "maxGuests": 5,
+      "photo": "/assets/images/cute-condo-in-rock-hill-57/1.webp"
+    },
+    {
+      "slug": "adams-apts-5-mins-to-atl-unit-3a",
+      "title": "Adams Apts | 5 Mins to ATL | Unit 3A",
+      "city": "college-park",
+      "beds": 2,
+      "maxGuests": 6,
+      "photo": "/assets/images/adams-apts-5-mins-to-atl-unit-3a/1.webp"
+    },
+    {
+      "slug": "mins-to-airport-extended-stay-9a",
+      "title": "Mins to Airport | Extended Stay | 9A",
+      "city": "college-park",
+      "beds": 2,
+      "maxGuests": 6,
+      "photo": "/assets/images/mins-to-airport-extended-stay-9a/1.webp"
+    },
+    {
+      "slug": "monthly-stays-pine-ln-extended-stay",
+      "title": "Monthly Stays @ Pine Ln - Extended Stay",
+      "city": "douglasville",
+      "beds": 3,
+      "maxGuests": 8,
+      "photo": "/assets/images/monthly-stays-pine-ln-extended-stay/1.webp"
+    },
+    {
+      "slug": "4-bedrooms-near-the-atlanta-airport",
+      "title": "4 Bedrooms near the Atlanta Airport",
+      "city": "college-park",
+      "beds": 4,
+      "maxGuests": 12,
+      "photo": "/assets/images/4-bedrooms-near-the-atlanta-airport/1.webp"
+    },
+    {
+      "slug": "mins-to-airport-extended-stay-3b",
+      "title": "Mins to Airport | Extended Stay | 3B",
+      "city": "college-park",
+      "beds": 2,
+      "maxGuests": 6,
+      "photo": "/assets/images/mins-to-airport-extended-stay-3b/1.webp"
+    },
+    {
+      "slug": "suite-14-4-bed-2-bath-condo-suite",
+      "title": "Suite 14 - 4 Bed / 2 Bath - Condo Suite",
+      "city": "rock-hill",
+      "beds": 4,
+      "maxGuests": 12,
+      "photo": "/assets/images/suite-14-4-bed-2-bath-condo-suite/1.webp"
+    },
+    {
+      "slug": "suite-15-4-bed-2-bath-cute-condo",
+      "title": "Suite 15 - 4 Bed 2 Bath - Cute Condo",
+      "city": "rock-hill",
+      "beds": 4,
+      "maxGuests": 12,
+      "photo": "/assets/images/suite-15-4-bed-2-bath-cute-condo/1.jpeg"
+    }
+  ],
+  "blocked": {
+    "extended-stay-furnished-condo-rock-hill-sc-45": [
+      [
+        "2026-12-16",
+        "2027-04-30"
+      ]
+    ],
+    "cute-condo-in-rock-hill-49": [
+      [
+        "2026-12-16",
+        "2026-12-18"
+      ]
+    ],
+    "cute-condo-in-rock-hill-53": [
+      [
+        "2026-12-16",
+        "2026-12-18"
+      ]
+    ],
+    "cute-condo-in-rock-hill-57": [
+      [
+        "2026-12-16",
+        "2026-12-26"
+      ]
+    ],
+    "adams-apts-5-mins-to-atl-unit-3a": [
+      [
+        "2026-12-16",
+        "2027-01-08"
+      ],
+      [
+        "2027-06-14",
+        "2027-06-15"
+      ]
+    ],
+    "mins-to-airport-extended-stay-9a": [
+      [
+        "2026-12-16",
+        "2027-01-14"
+      ]
+    ],
+    "monthly-stays-pine-ln-extended-stay": [],
+    "4-bedrooms-near-the-atlanta-airport": [
+      [
+        "2026-12-16",
+        "2026-12-23"
+      ]
+    ],
+    "mins-to-airport-extended-stay-3b": [
+      [
+        "2027-01-13",
+        "2027-01-17"
+      ],
+      [
+        "2027-02-18",
+        "2027-02-21"
+      ]
+    ],
+    "suite-14-4-bed-2-bath-condo-suite": [
+      [
+        "2026-12-16",
+        "2027-04-30"
+      ]
+    ],
+    "suite-15-4-bed-2-bath-cute-condo": [
+      [
+        "2026-12-16",
+        "2026-12-26"
+      ]
+    ]
+  }
+}
