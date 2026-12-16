@@ -230,18 +230,10 @@ if (pillForm && locCards.length) {
   if (urlCity) activeFilter = `city:${urlCity}`;
   renderLocations();
 
-  // Fetch real Hospitable availability.json (on live Bluehost, prefer GitHub Actions auto-synced feed with local fallback)
+  // Fetch local availability.json (self-contained on Bluehost, refreshed by cPanel cron)
   const base = pillForm.dataset.base || '';
-  const isProdBluehost = !['127.0.0.1', 'localhost'].includes(window.location.hostname) && !window.location.hostname.endsWith('.github.io');
-  const primaryAvailUrl = isProdBluehost
-    ? 'https://rtj7074.github.io/rtjrentals-site/availability.json'
-    : `${base}/availability.json`;
-  const loadAvail = (u) =>
-    fetch(u, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
-
-  loadAvail(primaryAvailUrl)
-    .catch(() => (isProdBluehost ? loadAvail('/availability.json') : Promise.reject()))
+  fetch(`${base}/availability.json`, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
     .then((json) => {
       if (json && json.blocked && Array.isArray(json.units)) {
         availData = json;

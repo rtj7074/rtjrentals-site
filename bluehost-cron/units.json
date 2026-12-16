@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "extended-stay-furnished-condo-rock-hill-sc-45",
+    "title": "Extended-Stay Furnished Condo - Rock Hill, SC (45)",
+    "nickname": "1445RV",
+    "city": "rock-hill",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/1.webp"
+  },
+  {
+    "slug": "cute-condo-in-rock-hill-49",
+    "title": "Cute Condo in Rock Hill-49",
+    "nickname": "1449RV",
+    "city": "rock-hill",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/cute-condo-in-rock-hill-49/1.jpeg"
+  },
+  {
+    "slug": "cute-condo-in-rock-hill-53",
+    "title": "Cute Condo in Rock Hill-53",
+    "nickname": "1453RW",
+    "city": "rock-hill",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/cute-condo-in-rock-hill-53/3.webp"
+  },
+  {
+    "slug": "cute-condo-in-rock-hill-57",
+    "title": "Cute Condo in Rock Hill-57",
+    "nickname": "1457RW",
+    "city": "rock-hill",
+    "beds": 2,
+    "maxGuests": 5,
+    "photo": "/assets/images/cute-condo-in-rock-hill-57/1.webp"
+  },
+  {
+    "slug": "adams-apts-5-mins-to-atl-unit-3a",
+    "title": "Extended-Stay Furnished Apt - ATL Airport (3A)",
+    "nickname": "3553A",
+    "city": "college-park",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/adams-apts-5-mins-to-atl-unit-3a/1.webp"
+  },
+  {
+    "slug": "mins-to-airport-extended-stay-9a",
+    "title": "Extended-Stay Furnished Apt - ATL Airport (9A)",
+    "nickname": "3559A",
+    "city": "college-park",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/mins-to-airport-extended-stay-9a/1.webp"
+  },
+  {
+    "slug": "monthly-stays-pine-ln-extended-stay",
+    "title": "Monthly Stays @ Pine Ln - Extended Stay",
+    "nickname": "Monthly Stays @ Pine Ln",
+    "city": "douglasville",
+    "beds": 3,
+    "maxGuests": 8,
+    "photo": "/assets/images/monthly-stays-pine-ln-extended-stay/1.webp"
+  },
+  {
+    "slug": "4-bedrooms-near-the-atlanta-airport",
+    "title": "Extended-Stay Furnished Apt - ATL Airport (4BR)",
+    "nickname": "3553x",
+    "city": "college-park",
+    "beds": 4,
+    "maxGuests": 12,
+    "photo": "/assets/images/4-bedrooms-near-the-atlanta-airport/1.webp"
+  },
+  {
+    "slug": "mins-to-airport-extended-stay-3b",
+    "title": "Extended-Stay Furnished Apt - ATL Airport (3B)",
+    "nickname": "3553B",
+    "city": "college-park",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/mins-to-airport-extended-stay-3b/1.webp"
+  },
+  {
+    "slug": "suite-14-4-bed-2-bath-condo-suite",
+    "title": "Suite 14 - 4 Bed / 2 Bath - Condo Suite",
+    "nickname": "144XRV",
+    "city": "rock-hill",
+    "beds": 4,
+    "maxGuests": 12,
+    "photo": "/assets/images/suite-14-4-bed-2-bath-condo-suite/1.webp"
+  },
+  {
+    "slug": "suite-15-4-bed-2-bath-cute-condo",
+    "title": "Suite 15 - 4 Bed 2 Bath - Cute Condo",
+    "nickname": "145XRW",
+    "city": "rock-hill",
+    "beds": 4,
+    "maxGuests": 12,
+    "photo": "/assets/images/suite-15-4-bed-2-bath-cute-condo/1.jpeg"
+  },
+  {
+    "slug": "extended-stay-furnished-apt-atl-airport-9b",
+    "title": "Extended-Stay Furnished Apt - ATL Airport (9B)",
+    "nickname": "3559B",
+    "city": "college-park",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/extended-stay-furnished-apt-atl-airport-9b/1.jpeg"
+  }
+]
