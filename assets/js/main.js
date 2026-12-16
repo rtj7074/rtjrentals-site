@@ -96,8 +96,11 @@ function renderLocations() {
 
     card.dataset.needsDates = 'false';
 
-    if (!availLoaded) {
-      // Must-fix #1: availability.json failed to load — do NOT claim available
+    // Must-fix #1, #3, #5: don't claim "available" if data failed to load, is >24h stale, or checkout is past the 180-day window
+    const isStale = !availData?.updatedAt || (Date.now() - Date.parse(availData.updatedAt) > 864e5);
+    const pastWindow = Boolean(availData?.window?.[1] && checkout > availData.window[1]);
+
+    if (!availLoaded || isStale || pastWindow) {
       if (img && defaultImg) img.src = defaultImg;
       const params = new URLSearchParams({ checkin, checkout, adults: String(adults) });
       card.href = `${defaultHref}?${params.toString()}`;
@@ -105,16 +108,24 @@ function renderLocations() {
       return;
     }
 
+    const cityUnits = (availData.units || []).filter((u) => u.city === city);
+    const fitsGroup = cityUnits.some((u) => u.maxGuests >= adults);
     const unit = findSmallestFreeUnit(city, checkin, checkout, adults);
+
     if (unit) {
       card.classList.add('available');
       const params = new URLSearchParams({ checkin, checkout, adults: String(adults) });
       card.href = `${base}/property/${unit.slug}/?${params.toString()}`;
       if (unit.photo && img) img.src = `${base}${unit.photo}`;
       if (statusEl) statusEl.innerHTML = 'Available for your dates &middot; <u>book now &rarr;</u>';
+    } else if (!fitsGroup) {
+      card.classList.add('booked');
+      if (img && defaultImg) img.src = defaultImg;
+      const maxCap = Math.max(0, ...cityUnits.map((u) => u.maxGuests));
+      card.href = `${base}/contact/`;
+      if (statusEl) statusEl.innerHTML = `Not big enough for ${adults} guests (sleeps up to ${maxCap}) &middot; <u>contact us</u>`;
     } else {
       card.classList.add('booked');
-      // Nice-to-have #4: reset photo when booked
       if (img && defaultImg) img.src = defaultImg;
       card.href = `${base}/contact/`;
       if (statusEl) statusEl.innerHTML = 'Booked for these dates &middot; <u>contact us</u>';

@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Run availability date-logic tests
+        run: node --test scripts/test-availability.mjs
       - name: Build static site
         env:
           BASE_PATH: /rtjrentals-site

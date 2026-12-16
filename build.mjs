@@ -237,10 +237,10 @@ writePage('index.html', layout({
         <label class="seg"><span>Check out</span><input type="date" name="checkout" aria-label="Check out"></label>
         <label class="seg"><span>Who</span>
           <select name="adults" aria-label="Guests">
-            <option value="2">1&ndash;2 guests</option>
-            <option value="4">3&ndash;4 guests</option>
-            <option value="6">5&ndash;8 guests</option>
-            <option value="10">9&ndash;12 guests</option>
+            ${Array.from({ length: 12 }, (_, i) => {
+              const n = i + 1;
+              return `<option value="${n}"${n === 2 ? ' selected' : ''}>${n} guest${n === 1 ? '' : 's'}</option>`;
+            }).join('')}
           </select>
         </label>
         <button class="search-go" type="submit" aria-label="Search">

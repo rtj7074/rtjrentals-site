@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -21,7 +22,9 @@ jobs:
         env:
           HOSPITABLE_API_TOKEN: ${{ secrets.HOSPITABLE_API_TOKEN }}
         run: node scripts/sync-availability.mjs
-      - name: Commit updated availability.json if changed
+      - name: Commit, push, and trigger Pages deploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet data/availability.json; then
             echo "No availability changes."
@@ -31,4 +34,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/availability.json
           git commit -m "chore: refresh Hospitable calendar availability"
+          git pull --rebase origin main
           git push
+          gh workflow run deploy.yml
