@@ -1,4 +1,4 @@
-// Hero moving slideshow (Ken Burns zoom + crossfade)
+// Moving hero slideshow (Ken Burns zoom + crossfade)
 const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
 const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
 if (heroSlides.length > 1) {
@@ -15,111 +15,115 @@ if (heroSlides.length > 1) {
     clearInterval(timer);
     timer = setInterval(() => go(idx + 1), 6000);
   };
-  heroDots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      go(i);
-      start();
-    });
-  });
+  heroDots.forEach((dot, i) => dot.addEventListener('click', () => { go(i); start(); }));
   start();
 }
 
-// Mobile navigation toggle
-const navToggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelector('.nav-links');
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(open));
+// Mobile menu toggle
+const menuBtn = document.querySelector('.menu-toggle');
+const navEl = document.getElementById('nav');
+if (menuBtn && navEl) {
+  menuBtn.addEventListener('click', () => {
+    const open = navEl.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
   });
 }
 
-// Airbnb-style horizontal icon category filter bar + live count
-const tabs = document.querySelectorAll('.cat-tab');
-const cards = document.querySelectorAll('.property-card[data-market]');
-const countEl = document.getElementById('category-count');
-if (tabs.length && cards.length) {
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      const filter = tab.dataset.filter;
-      let visible = 0;
-      cards.forEach((card) => {
-        const match =
-          filter === 'all' ||
-          filter === 'monthly' ||
-          card.dataset.market === filter ||
-          (filter === 'group' && Number(card.dataset.beds) >= 4);
-        card.classList.toggle('hidden', !match);
-        if (match) visible++;
-      });
-      if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} homes`;
-    });
+// Category filter row
+const catBtns = Array.from(document.querySelectorAll('.cat[data-filter]'));
+const listings = Array.from(document.querySelectorAll('.listing[data-city]'));
+const countEl = document.querySelector('.count');
+
+function applyFilter(filter) {
+  let shown = 0;
+  listings.forEach((el) => {
+    let match = true;
+    if (filter.startsWith('city:')) {
+      match = el.dataset.city === filter.slice(5);
+    } else if (filter.startsWith('beds:')) {
+      match = Number(el.dataset.beds) >= Number(filter.slice(5));
+    }
+    el.hidden = !match;
+    if (match) shown++;
+  });
+  catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+  if (countEl) countEl.textContent = `Showing ${shown} of ${listings.length} stays`;
+}
+
+if (catBtns.length && listings.length) {
+  catBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+  const urlCity = new URLSearchParams(window.location.search).get('city');
+  applyFilter(urlCity ? `city:${urlCity}` : 'all');
+}
+
+// Segmented pill search bar -> submits dates to live Hospitable /availability/ or filters inline if no dates picked
+const pillForm = document.getElementById('pill-search');
+if (pillForm) {
+  pillForm.addEventListener('submit', (e) => {
+    const city = pillForm.city.value;
+    const checkin = pillForm.checkin.value;
+    const checkout = pillForm.checkout.value;
+    const adults = pillForm.adults.value || '2';
+    const base = pillForm.dataset.base || '';
+    if (checkin && checkout) {
+      e.preventDefault();
+      const params = new URLSearchParams({ checkin, checkout, adults });
+      if (city && city !== 'all') params.set('location', city);
+      window.location.href = `${base}/availability/?${params.toString()}`;
+      return;
+    }
+    // If no dates entered, filter the stays grid right below smoothly
+    e.preventDefault();
+    const mapCity = {
+      Atlanta: 'city:college-park',
+      'College Park': 'city:college-park',
+      Douglasville: 'city:douglasville',
+      'Rock Hill': 'city:rock-hill',
+      all: 'all',
+    };
+    applyFilter(mapCity[city] || 'all');
+    document.getElementById('stays')?.scrollIntoView({ behavior: 'smooth' });
   });
 }
 
-// Property photo gallery lightbox + "Show all photos" button
-const galleryImgs = Array.from(document.querySelectorAll('.gallery-item img'));
-const lightbox = document.getElementById('lightbox');
-if (galleryImgs.length && lightbox) {
-  const lbImg = lightbox.querySelector('img');
-  let current = 0;
-  const show = (i) => {
-    current = (i + galleryImgs.length) % galleryImgs.length;
-    lbImg.src = galleryImgs[current].src;
-    lbImg.alt = galleryImgs[current].alt;
-    lightbox.classList.add('open');
-  };
-  galleryImgs.forEach((img, idx) => img.parentElement.addEventListener('click', () => show(idx)));
-  const showAllBtn = document.getElementById('show-all-photos');
-  if (showAllBtn) showAllBtn.addEventListener('click', () => show(0));
-  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
-  lightbox.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
-  lightbox.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') lightbox.classList.remove('open');
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
+// Property photo dialog
+const photoDialog = document.getElementById('photos-dialog');
+const showAllBtn = document.getElementById('show-all-photos');
+if (photoDialog) {
+  if (showAllBtn) showAllBtn.addEventListener('click', () => photoDialog.showModal());
+  document.querySelectorAll('.gallery img').forEach((img) => {
+    img.addEventListener('click', () => photoDialog.showModal());
   });
 }
 
-// Airbnb-style "Show all X amenities" expand toggle
+// Expandable amenities
 const amenitiesBtn = document.getElementById('toggle-amenities');
 if (amenitiesBtn) {
   const extras = document.querySelectorAll('.extra-amenity');
   amenitiesBtn.addEventListener('click', () => {
     const expanded = amenitiesBtn.dataset.expanded === 'true';
-    extras.forEach((li) => li.classList.toggle('collapsed', expanded));
+    extras.forEach((li) => { li.hidden = expanded; });
     amenitiesBtn.dataset.expanded = String(!expanded);
-    amenitiesBtn.textContent = expanded
-      ? amenitiesBtn.dataset.labelShow
-      : 'Show fewer amenities';
+    amenitiesBtn.textContent = expanded ? amenitiesBtn.dataset.labelShow : 'Show fewer amenities';
   });
 }
 
-// Inquiry / Quote form
-const inquiryForm = document.getElementById('inquiry-form');
-if (inquiryForm) {
-  inquiryForm.addEventListener('submit', (e) => {
+// Contact form mailto handler
+const contactForm = document.getElementById('inquiry-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const data = new FormData(inquiryForm);
-    const subject = encodeURIComponent(`RTJ Rentals Inquiry — ${data.get('stay_type') || 'General'}`);
+    const d = new FormData(contactForm);
+    const subject = encodeURIComponent(`RTJ Rentals Inquiry — ${d.get('stay_type') || 'General'}`);
     const body = encodeURIComponent(
-      `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || 'N/A'}\n` +
-      `Stay Type: ${data.get('stay_type')}\nMarket: ${data.get('market')}\nDates / Guests: ${data.get('dates') || 'Flexible'}\n\n` +
-      `Message:\n${data.get('message')}`
+      `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone') || 'N/A'}\n` +
+      `Stay Type: ${d.get('stay_type')}\nMarket: ${d.get('market')}\nDates / Guests: ${d.get('dates') || 'Flexible'}\n\n` +
+      `Message:\n${d.get('message')}`
     );
-    const status = document.getElementById('form-status');
-    if (status) {
-      status.style.display = 'block';
-      status.textContent = 'Opening your email app with your pre-filled inquiry to info@rtjrentals.com (or call us at 770-990-7672).';
+    const st = document.getElementById('form-status');
+    if (st) {
+      st.hidden = false;
+      st.textContent = 'Opening your email app with your pre-filled inquiry to info@rtjrentals.com (or call 770-990-7672).';
     }
     window.location.href = `mailto:info@rtjrentals.com?subject=${subject}&body=${body}`;
   });
