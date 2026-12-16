@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collapseRanges, isRangeFree } from './sync-availability.mjs';
+import { collapseRanges, isRangeFree, matchLocationUnit } from './sync-availability.mjs';
 
 test('collapseRanges splits non-adjacent nights with exclusive end dates', () => {
   const ranges = collapseRanges(['2027-01-01', '2027-01-02', '2027-01-04']);
@@ -17,12 +17,40 @@ test('collapseRanges deduplicates and sorts unsorted dates', () => {
 
 test('isRangeFree treats checkout/turnover day as free and overlapping nights as booked', () => {
   const blocked = [['2027-01-01', '2027-01-03'], ['2027-01-05', '2027-01-08']];
-  // Stay starting on previous booking checkout date (Jan 3 -> Jan 5) is FREE
   assert.equal(isRangeFree(blocked, '2027-01-03', '2027-01-05'), true);
-  // Stay ending on next booking start date (Dec 30 -> Jan 1) is FREE
   assert.equal(isRangeFree(blocked, '2026-12-30', '2027-01-01'), true);
-  // Stay overlapping Jan 2 night (Jan 2 -> Jan 4) is BOOKED
   assert.equal(isRangeFree(blocked, '2027-01-02', '2027-01-04'), false);
-  // Stay spanning across blocked range (Jan 4 -> Jan 6) is BOOKED
   assert.equal(isRangeFree(blocked, '2027-01-04', '2027-01-06'), false);
+});
+
+test('matchLocationUnit skips 30-night minimum unit for a 5-night stay and accepts it for a 30-night stay', () => {
+  const units = [
+    { slug: 'pine-ln', city: 'douglasville', beds: 3, maxGuests: 8, minStay: 30 },
+  ];
+  const blocked = { 'pine-ln': [] };
+
+  // 5-night stay fails minStay=30
+  const shortStay = matchLocationUnit(units, blocked, 'douglasville', '2027-01-20', '2027-01-25', 4);
+  assert.equal(shortStay.unit, null);
+  assert.equal(shortStay.reason, 'min_stay');
+  assert.equal(shortStay.minStayRequired, 30);
+
+  // 30-night stay passes minStay=30
+  const longStay = matchLocationUnit(units, blocked, 'douglasville', '2027-01-20', '2027-02-19', 4);
+  assert.equal(longStay.reason, 'available');
+  assert.equal(longStay.unit?.slug, 'pine-ln');
+});
+
+test('matchLocationUnit skips a smaller unit whose minStay is too long and picks a free unit that fits', () => {
+  const units = [
+    { slug: 'unit-45', city: 'rock-hill', beds: 2, maxGuests: 6, minStay: 14 },
+    { slug: 'unit-53', city: 'rock-hill', beds: 2, maxGuests: 6, minStay: 4 },
+    { slug: 'suite-14', city: 'rock-hill', beds: 4, maxGuests: 12, minStay: 28 },
+  ];
+  const blocked = { 'unit-45': [], 'unit-53': [], 'suite-14': [] };
+
+  // 5-night stay for 2 guests should skip unit-45 (14n) and pick unit-53 (4n)
+  const res = matchLocationUnit(units, blocked, 'rock-hill', '2027-01-20', '2027-01-25', 2);
+  assert.equal(res.reason, 'available');
+  assert.equal(res.unit?.slug, 'unit-53');
 });

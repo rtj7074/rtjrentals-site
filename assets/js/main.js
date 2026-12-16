@@ -46,18 +46,34 @@ function nextDayIso(iso) {
   return d.toLocaleDateString('en-CA');
 }
 
+function nightsBetween(checkin, checkout) {
+  const ms = new Date(`${checkout}T00:00:00Z`) - new Date(`${checkin}T00:00:00Z`);
+  return Math.round(ms / 86400000);
+}
+
 function isUnitFree(slug, checkin, checkout) {
   const ranges = (availData?.blocked && availData.blocked[slug]) || [];
   // Overlap test with half-open intervals [start, end)
   return !ranges.some(([bStart, bEnd]) => checkin < bEnd && checkout > bStart);
 }
 
-function findSmallestFreeUnit(city, checkin, checkout, guests) {
-  if (!availData?.units) return null;
-  const candidates = availData.units
-    .filter((u) => u.city === city && u.maxGuests >= guests)
+function matchLocationUnit(city, checkin, checkout, guests) {
+  const nights = nightsBetween(checkin, checkout);
+  const cityUnits = (availData?.units || []).filter((u) => u.city === city);
+  const fitsGroup = cityUnits
+    .filter((u) => u.maxGuests >= guests)
     .sort((a, b) => a.maxGuests - b.maxGuests || a.beds - b.beds);
-  return candidates.find((u) => isUnitFree(u.slug, checkin, checkout)) || null;
+  if (!fitsGroup.length) return { unit: null, reason: 'capacity', cityUnits };
+
+  const freeForDates = fitsGroup.filter((u) => isUnitFree(u.slug, checkin, checkout));
+  if (!freeForDates.length) return { unit: null, reason: 'booked', cityUnits };
+
+  const unit = freeForDates.find((u) => nights >= (u.minStay || 1)) || null;
+  if (!unit) {
+    const shortestMin = Math.min(...freeForDates.map((u) => u.minStay || 1));
+    return { unit: null, reason: 'min_stay', minStayRequired: shortestMin, cityUnits };
+  }
+  return { unit, reason: 'available', cityUnits };
 }
 
 function renderLocations() {
@@ -108,22 +124,25 @@ function renderLocations() {
       return;
     }
 
-    const cityUnits = (availData.units || []).filter((u) => u.city === city);
-    const fitsGroup = cityUnits.some((u) => u.maxGuests >= adults);
-    const unit = findSmallestFreeUnit(city, checkin, checkout, adults);
+    const result = matchLocationUnit(city, checkin, checkout, adults);
 
-    if (unit) {
+    if (result.unit) {
       card.classList.add('available');
       const params = new URLSearchParams({ checkin, checkout, adults: String(adults) });
-      card.href = `${base}/property/${unit.slug}/?${params.toString()}`;
-      if (unit.photo && img) img.src = `${base}${unit.photo}`;
+      card.href = `${base}/property/${result.unit.slug}/?${params.toString()}`;
+      if (result.unit.photo && img) img.src = `${base}${result.unit.photo}`;
       if (statusEl) statusEl.innerHTML = 'Available for your dates &middot; <u>book now &rarr;</u>';
-    } else if (!fitsGroup) {
+    } else if (result.reason === 'capacity') {
       card.classList.add('booked');
       if (img && defaultImg) img.src = defaultImg;
-      const maxCap = Math.max(0, ...cityUnits.map((u) => u.maxGuests));
+      const maxCap = Math.max(0, ...result.cityUnits.map((u) => u.maxGuests));
       card.href = `${base}/contact/`;
       if (statusEl) statusEl.innerHTML = `Not big enough for ${adults} guests (sleeps up to ${maxCap}) &middot; <u>contact us</u>`;
+    } else if (result.reason === 'min_stay') {
+      card.classList.add('booked');
+      if (img && defaultImg) img.src = defaultImg;
+      card.href = `${base}/contact/`;
+      if (statusEl) statusEl.innerHTML = `Minimum stay ${result.minStayRequired} nights here &middot; <u>contact us</u>`;
     } else {
       card.classList.add('booked');
       if (img && defaultImg) img.src = defaultImg;

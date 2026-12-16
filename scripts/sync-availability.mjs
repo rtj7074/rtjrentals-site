@@ -49,6 +49,41 @@ export function isRangeFree(ranges, checkin, checkout) {
   return !(ranges || []).some(([bStart, bEnd]) => checkin < bEnd && checkout > bStart);
 }
 
+export function nightsBetween(checkin, checkout) {
+  const ms = new Date(`${checkout}T00:00:00Z`) - new Date(`${checkin}T00:00:00Z`);
+  return Math.round(ms / 86400000);
+}
+
+// Pure unit matcher (mirrors main.js): smallest free home that fits group & minimum stay
+export function matchLocationUnit(units, blocked, city, checkin, checkout, guests) {
+  const nights = nightsBetween(checkin, checkout);
+  const cityUnits = (units || []).filter((u) => u.city === city);
+  const fitsGroup = cityUnits
+    .filter((u) => u.maxGuests >= guests)
+    .sort((a, b) => a.maxGuests - b.maxGuests || a.beds - b.beds);
+  if (!fitsGroup.length) return { unit: null, reason: 'capacity' };
+
+  const freeForDates = fitsGroup.filter((u) => isRangeFree(blocked?.[u.slug], checkin, checkout));
+  if (!freeForDates.length) return { unit: null, reason: 'booked' };
+
+  const meetsMinStay = freeForDates.find((u) => nights >= (u.minStay || 1));
+  if (!meetsMinStay) {
+    const shortestMin = Math.min(...freeForDates.map((u) => u.minStay || 1));
+    return { unit: null, reason: 'min_stay', minStayRequired: shortestMin };
+  }
+  return { unit: meetsMinStay, reason: 'available' };
+}
+
+function modeMinStay(days) {
+  const counts = new Map();
+  for (const d of days) {
+    const v = Number(d.min_stay || 0);
+    if (v > 0) counts.set(v, (counts.get(v) || 0) + 1);
+  }
+  if (!counts.size) return Number(days[0]?.min_stay || 1) || 1;
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+}
+
 async function apiGet(endpoint, headers, retries = 2) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     const res = await fetch(`https://public.api.hospitable.com/v2${endpoint}`, { headers });
@@ -93,6 +128,8 @@ async function main() {
     const match =
       byName.get(norm(p.title)) ||
       (p.slug === 'extended-stay-furnished-condo-rock-hill-sc-45' && byName.get(norm('1445RV'))) ||
+      (p.slug === 'cute-condo-in-rock-hill-53' && byName.get(norm('1453RW'))) ||
+      (p.slug === 'cute-condo-in-rock-hill-57' && byName.get(norm('1457RW'))) ||
       (p.slug === 'monthly-stays-pine-ln-extended-stay' && byName.get(norm('Monthly Stays @ Pine Ln')));
 
     if (!match) {
@@ -112,6 +149,7 @@ async function main() {
 
     const c = (p.city || '').toLowerCase();
     const loc = c.includes('douglasville') ? 'douglasville' : (c.includes('rock hill') || p.marketKey === 'sc' ? 'rock-hill' : 'college-park');
+    const minStay = modeMinStay(days);
 
     blocked[p.slug] = ranges;
     units.push({
@@ -120,9 +158,10 @@ async function main() {
       city: loc,
       beds: Number(p.beds) || 2,
       maxGuests: Number(p.maxGuests) || (Number(p.beds) || 2) * 2,
+      minStay,
       photo: (p.photos && p.photos[0]) || '',
     });
-    console.log(`${p.slug.padEnd(46)} | ${loc.padEnd(13)} | max=${units[units.length - 1].maxGuests} | ${days.length} days checked | ${ranges.length} blocked ranges`);
+    console.log(`${p.slug.padEnd(46)} | ${loc.padEnd(13)} | max=${units[units.length - 1].maxGuests} | minStay=${minStay} | ${days.length} days checked | ${ranges.length} blocked ranges`);
   }
 
   const out = {

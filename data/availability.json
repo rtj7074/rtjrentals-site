@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T20:26:02.702Z",
+  "updatedAt": "2026-12-16T21:46:46.800Z",
   "window": [
     "2026-12-16",
     "2027-06-14"
@@ -11,6 +11,7 @@
       "city": "rock-hill",
       "beds": 2,
       "maxGuests": 6,
+      "minStay": 28,
       "photo": "/assets/images/extended-stay-furnished-condo-rock-hill-sc-45/1.webp"
     },
     {
@@ -19,6 +20,7 @@
       "city": "rock-hill",
       "beds": 2,
       "maxGuests": 6,
+      "minStay": 7,
       "photo": "/assets/images/cute-condo-in-rock-hill-49/1.jpeg"
     },
     {
@@ -27,6 +29,7 @@
       "city": "rock-hill",
       "beds": 2,
       "maxGuests": 6,
+      "minStay": 7,
       "photo": "/assets/images/cute-condo-in-rock-hill-53/3.webp"
     },
     {
@@ -35,6 +38,7 @@
       "city": "rock-hill",
       "beds": 2,
       "maxGuests": 5,
+      "minStay": 7,
       "photo": "/assets/images/cute-condo-in-rock-hill-57/1.webp"
     },
     {
@@ -43,6 +47,7 @@
       "city": "college-park",
       "beds": 2,
       "maxGuests": 6,
+      "minStay": 4,
       "photo": "/assets/images/adams-apts-5-mins-to-atl-unit-3a/1.webp"
     },
     {
@@ -51,6 +56,7 @@
       "city": "college-park",
       "beds": 2,
       "maxGuests": 6,
+      "minStay": 3,
       "photo": "/assets/images/mins-to-airport-extended-stay-9a/1.webp"
     },
     {
@@ -59,6 +65,7 @@
       "city": "douglasville",
       "beds": 3,
       "maxGuests": 8,
+      "minStay": 30,
       "photo": "/assets/images/monthly-stays-pine-ln-extended-stay/1.webp"
     },
     {
@@ -67,6 +74,7 @@
       "city": "college-park",
       "beds": 4,
       "maxGuests": 12,
+      "minStay": 4,
       "photo": "/assets/images/4-bedrooms-near-the-atlanta-airport/1.webp"
     },
     {
@@ -75,6 +83,7 @@
       "city": "college-park",
       "beds": 2,
       "maxGuests": 6,
+      "minStay": 3,
       "photo": "/assets/images/mins-to-airport-extended-stay-3b/1.webp"
     },
     {
@@ -83,6 +92,7 @@
       "city": "rock-hill",
       "beds": 4,
       "maxGuests": 12,
+      "minStay": 28,
       "photo": "/assets/images/suite-14-4-bed-2-bath-condo-suite/1.webp"
     },
     {
@@ -91,6 +101,7 @@
       "city": "rock-hill",
       "beds": 4,
       "maxGuests": 12,
+      "minStay": 28,
       "photo": "/assets/images/suite-15-4-bed-2-bath-cute-condo/1.jpeg"
     }
   ],
@@ -139,7 +150,15 @@
     "4-bedrooms-near-the-atlanta-airport": [
       [
         "2026-12-16",
-        "2026-12-23"
+        "2027-01-08"
+      ],
+      [
+        "2027-01-13",
+        "2027-01-17"
+      ],
+      [
+        "2027-02-18",
+        "2027-02-21"
       ]
     ],
     "mins-to-airport-extended-stay-3b": [
