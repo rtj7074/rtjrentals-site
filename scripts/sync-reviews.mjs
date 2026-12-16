@@ -213,6 +213,15 @@ async function main() {
     const match =
       statsByNormName.get(normalizeName(p.title)) ||
       (p.slug === 'extended-stay-furnished-condo-rock-hill-sc-45' && statsByNormName.get(normalizeName('1445RV'))) ||
+      (p.slug === 'cute-condo-in-rock-hill-49' && statsByNormName.get(normalizeName('1449RV'))) ||
+      (p.slug === 'cute-condo-in-rock-hill-53' && statsByNormName.get(normalizeName('1453RW'))) ||
+      (p.slug === 'cute-condo-in-rock-hill-57' && statsByNormName.get(normalizeName('1457RW'))) ||
+      (p.slug === 'adams-apts-5-mins-to-atl-unit-3a' && statsByNormName.get(normalizeName('3553A'))) ||
+      (p.slug === 'mins-to-airport-extended-stay-3b' && statsByNormName.get(normalizeName('3553B'))) ||
+      (p.slug === 'mins-to-airport-extended-stay-9a' && statsByNormName.get(normalizeName('3559A'))) ||
+      (p.slug === '4-bedrooms-near-the-atlanta-airport' && statsByNormName.get(normalizeName('3553x'))) ||
+      (p.slug === 'suite-14-4-bed-2-bath-condo-suite' && statsByNormName.get(normalizeName('144XRV'))) ||
+      (p.slug === 'suite-15-4-bed-2-bath-cute-condo' && statsByNormName.get(normalizeName('145XRW'))) ||
       (p.slug === 'monthly-stays-pine-ln-extended-stay' && statsByNormName.get(normalizeName('Monthly Stays @ Pine Ln')));
     if (match) {
       p.rating = match.rating;

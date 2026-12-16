@@ -128,8 +128,15 @@ async function main() {
     const match =
       byName.get(norm(p.title)) ||
       (p.slug === 'extended-stay-furnished-condo-rock-hill-sc-45' && byName.get(norm('1445RV'))) ||
+      (p.slug === 'cute-condo-in-rock-hill-49' && byName.get(norm('1449RV'))) ||
       (p.slug === 'cute-condo-in-rock-hill-53' && byName.get(norm('1453RW'))) ||
       (p.slug === 'cute-condo-in-rock-hill-57' && byName.get(norm('1457RW'))) ||
+      (p.slug === 'adams-apts-5-mins-to-atl-unit-3a' && byName.get(norm('3553A'))) ||
+      (p.slug === 'mins-to-airport-extended-stay-3b' && byName.get(norm('3553B'))) ||
+      (p.slug === 'mins-to-airport-extended-stay-9a' && byName.get(norm('3559A'))) ||
+      (p.slug === '4-bedrooms-near-the-atlanta-airport' && byName.get(norm('3553x'))) ||
+      (p.slug === 'suite-14-4-bed-2-bath-condo-suite' && byName.get(norm('144XRV'))) ||
+      (p.slug === 'suite-15-4-bed-2-bath-cute-condo' && byName.get(norm('145XRW'))) ||
       (p.slug === 'monthly-stays-pine-ln-extended-stay' && byName.get(norm('Monthly Stays @ Pine Ln')));
 
     if (!match) {
