@@ -56,24 +56,39 @@ if (catBtns.length && listings.length) {
   applyFilter(urlCity ? `city:${urlCity}` : 'all');
 }
 
-// Segmented pill search bar -> submits dates to live Hospitable /availability/ or filters inline if no dates picked
+// Segmented pill search bar -> routes to market-specific Hospitable search so only matching locations appear
 const pillForm = document.getElementById('pill-search');
 if (pillForm) {
   pillForm.addEventListener('submit', (e) => {
+    e.preventDefault();
     const city = pillForm.city.value;
     const checkin = pillForm.checkin.value;
     const checkout = pillForm.checkout.value;
     const adults = pillForm.adults.value || '2';
     const base = pillForm.dataset.base || '';
+
     if (checkin && checkout) {
-      e.preventDefault();
       const params = new URLSearchParams({ checkin, checkout, adults });
-      if (city && city !== 'all') params.set('location', city);
+      if (city === 'College Park') {
+        // Site 1 (Georgia) widget only has GA properties — never shows Rock Hill, SC
+        window.location.href = `${base}/availability-georgia/?${params.toString()}`;
+        return;
+      }
+      if (city === 'Rock Hill') {
+        // Site 2 (South Carolina) widget only has Rock Hill, SC properties
+        window.location.href = `${base}/availability-south-carolina/?${params.toString()}`;
+        return;
+      }
+      if (city === 'Douglasville') {
+        // Single home in Douglasville — pre-fill its direct Hospitable booking widget directly
+        window.location.href = `${base}/property/monthly-stays-pine-ln-extended-stay/?${params.toString()}`;
+        return;
+      }
       window.location.href = `${base}/availability/?${params.toString()}`;
       return;
     }
-    // If no dates entered, filter the stays grid right below smoothly
-    e.preventDefault();
+
+    // If no dates entered, filter the location cards right below smoothly
     const mapCity = {
       Atlanta: 'city:college-park',
       'College Park': 'city:college-park',
