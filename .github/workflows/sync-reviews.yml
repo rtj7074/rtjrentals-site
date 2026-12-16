@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   sync:
@@ -24,12 +25,25 @@ jobs:
           HOSPITABLE_API_TOKEN: ${{ secrets.HOSPITABLE_API_TOKEN }}
         run: node scripts/sync-reviews.mjs
 
-      - name: Commit updated reviews if changed
+      - name: Open Pull Request for owner review if changes found
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if git diff --quiet data/site.json; then
+            echo "No new reviews or rating updates."
+            exit 0
+          fi
+          BRANCH="chore/sync-reviews"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add data/site.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: sync latest glowing reviews from Hospitable"
-            git push
+          git commit -m "chore: sync latest glowing reviews from Hospitable"
+          git push --force origin "$BRANCH"
+          if ! gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
+            gh pr create \
+              --title "Review sync: latest 5-star Hospitable reviews" \
+              --body "Automated pull of latest 5-star reviews and property ratings from Hospitable. Merge to publish to the live site." \
+              --base main \
+              --head "$BRANCH"
           fi

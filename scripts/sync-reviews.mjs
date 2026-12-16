@@ -37,6 +37,8 @@ const HEADERS = {
 };
 
 const NEGATIVE_PATTERN = /\b(dirty|filthy|stain|stains|mold|smell|smelled|odor|roach|cockroach|bug|bugs|ant|ants|noise|noisy|loud|broken|didn'?t work|not working|refund|unfortunately|however|disappoint\w*|rude|unresponsive|never again|would not stay|wouldn'?t stay|avoid|unsafe|sketchy|issue|issues|problem|problems|complaint|terrible|horrible|worst|overpriced|only thing|wish there|could be better|needs? (?:some|a little|updating))\b/i;
+// Keep owner first names strictly on the About page
+const OWNER_NAME_PATTERN = /\b(tanya|rodlyn|rod)\b/i;
 const GLOWING_WORDS = /\b(wonderful|amazing|awesome|fantastic|excellent|spotless|immaculate|clean|comfortable|cozy|home|responsive|welcoming|gracious|recommend|definitely|loved|peaceful|spacious|perfect|great host|super host|above and beyond|felt like home)\b/gi;
 
 const MIN_LENGTH = 85;
@@ -80,6 +82,7 @@ function isGlowingReview(review, blocklist) {
   if (!isTopRating) return false;
   if (text.length < MIN_LENGTH) return false;
   if (NEGATIVE_PATTERN.test(text)) return false;
+  if (OWNER_NAME_PATTERN.test(text)) return false;
 
   return true;
 }

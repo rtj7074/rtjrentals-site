@@ -47,13 +47,14 @@ const { brand, properties, reviews } = data;
 const avgRating = brand.reviewSummary?.averageRating || '4.7';
 const totalReviews = brand.reviewSummary?.totalReviews || reviews.length;
 
-const layout = ({ title, description, activeNav = '', headExtra = '', bodyClass = '', body }) => `<!DOCTYPE html>
+const layout = ({ title, description, canonicalPath = '', activeNav = '', headExtra = '', bodyClass = '', body }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(brand.name)}</title>
 <meta name="description" content="${esc(description)}">
+${BASE ? '<meta name="robots" content="noindex, nofollow">' : (canonicalPath ? `<link rel="canonical" href="https://rtjrentals.com${canonicalPath}">` : '')}
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d45'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23faf8f4'%3ERTJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,14 +123,14 @@ const listingCardHtml = (p) => {
   const ck = cityKey(p);
   const stAbbr = p.marketKey === 'sc' ? 'SC' : 'GA';
   const typeLabel = p.type || 'Home';
-  const badge = p.beds >= 4 ? '<span class="badge">Family size</span>' : '';
+  const badge = p.isMultiUnit ? '<span class="badge">2 connected units</span>' : (p.beds >= 4 ? '<span class="badge">Family size</span>' : '');
   const ratingHtml = p.rating ? `<span class="rating">&#9733; ${Number(p.rating).toFixed(2).replace(/\.00$/, '.0')}</span>` : '';
   return `
         <a class="listing" href="/property/${p.slug}/" data-city="${ck}" data-beds="${p.beds}">
           <figure><img src="${p.photos[0] || ''}" alt="${esc(p.title)}" loading="lazy">${badge}</figure>
           <div class="l-top"><h3>${esc(typeLabel)} in ${esc(p.city)}, ${stAbbr}</h3>${ratingHtml}</div>
           <div class="l-sub">${esc(p.title)}</div>
-          <div class="l-sub">${p.beds} bedroom${p.beds === 1 ? '' : 's'} &middot; ${p.baths} bath${p.baths === 1 ? '' : 's'}${p.maxGuests ? ` &middot; Sleeps ${p.maxGuests}` : ''}</div>
+          <div class="l-sub">${p.beds} bedroom${p.beds === 1 ? '' : 's'} &middot; ${p.baths} bath${p.baths === 1 ? '' : 's'}${p.maxGuests ? ` &middot; Sleeps ${p.maxGuests}` : ''}${p.isMultiUnit ? ' &middot; 2 units' : ''}</div>
           <div class="l-price">Nightly &amp; monthly rates &middot; <u>see dates</u></div>
         </a>`;
 };
@@ -323,7 +324,11 @@ writePage('index.html', layout({
   <section class="alt">
     <div class="wrap">
       <div class="reviews-head">
-        <div><div class="eyebrow">Guest reviews</div><h2>&#9733; ${avgRating} &middot; ${totalReviews} verified reviews</h2></div>
+        <div>
+          <div class="eyebrow">Guest reviews</div>
+          <h2>&#9733; ${avgRating} &middot; ${totalReviews} verified reviews</h2>
+          <p class="muted" style="margin:6px 0 0;">Recent 5-star highlights from Airbnb, Vrbo, and Booking.com</p>
+        </div>
         <a class="btn btn-outline" href="/reviews/">Read all reviews</a>
       </div>
       <div class="reviews">
@@ -367,13 +372,17 @@ for (const p of properties) {
   const initialAmenities = 10;
 
   const bedrooms = (p.roomDetails || []).filter((r) => Array.isArray(r.beds) && r.beds.length > 0);
-  const sleepCards = bedrooms.length
-    ? bedrooms.map((r, i) => {
-        const roomLabel = r.type === 'bedroom' ? `Bedroom ${i + 1}` : formatBedType(r.type || `Space ${i + 1}`);
-        const bedList = r.beds.map((b) => `${b.quantity} ${formatBedType(b.type)}`).join(', ');
-        return `<figure><div class="ph">${esc(roomLabel)}</div><figcaption><b>${esc(roomLabel)}</b><span>${esc(bedList)}</span></figcaption></figure>`;
-      })
-    : Array.from({ length: p.beds }, (_, i) => `<figure><div class="ph">Bedroom ${i + 1}</div><figcaption><b>Bedroom ${i + 1}</b><span>Furnished bedroom</span></figcaption></figure>`);
+  const sleepSectionHtml = bedrooms.length
+    ? `
+        <div class="block">
+          <h2>Where you'll sleep</h2>
+          <div class="sleep">${bedrooms.map((r, i) => {
+            const roomLabel = r.type === 'bedroom' ? `Bedroom ${i + 1}` : formatBedType(r.type || `Space ${i + 1}`);
+            const bedList = r.beds.map((b) => `${b.quantity} ${formatBedType(b.type)}`).join(', ');
+            return `<figure><div class="ph">${esc(roomLabel)}</div><figcaption><b>${esc(roomLabel)}</b><span>${esc(bedList)}</span></figcaption></figure>`;
+          }).join('')}</div>
+        </div>`
+    : '';
 
   const rules = p.houseRules || {};
   const checkinText = formatTime(p.checkin || '16:00');
@@ -431,10 +440,7 @@ for (const p of properties) {
           ${paragraphs.map((para) => `<p>${esc(para)}</p>`).join('')}
         </div>
 
-        <div class="block">
-          <h2>Where you'll sleep</h2>
-          <div class="sleep">${sleepCards.join('')}</div>
-        </div>
+        ${sleepSectionHtml}
 
         ${p.features.length ? `
         <div class="block">
@@ -667,7 +673,7 @@ writePage('privacy/index.html', layout({
   <section class="page-hero slim"><div class="wrap"><div class="eyebrow">Legal</div><h1>Privacy Policy</h1><p class="lead">Effective ${brand.copyrightYear} &middot; RTJ Rentals LLC</p></div></section>
   <section style="padding-top:24px;"><div class="wrap narrow-text">
     <p>RTJ Rentals LLC respects your privacy. When you inquire about a property or complete a direct booking through our Hospitable booking checkout, we collect only the contact, stay, and payment information needed to confirm your reservation, provide check-in instructions, and support your stay.</p>
-    <p>Direct booking payments and guest verification are processed securely by Hospitable and its payment partners. RTJ Rentals LLC does not sell or rent your personal information to third parties.</p>
+    <p>Direct booking search, calendars, payments, and guest verification are provided via embedded Hospitable Direct widgets, which may set functional cookies or record booking analytics in accordance with Hospitable's privacy policy. RTJ Rentals LLC does not sell or rent your personal information to third parties.</p>
     <p>Questions? Contact us at <a href="mailto:${esc(brand.email)}">${esc(brand.email)}</a> or <a href="${brand.phoneHref}">${esc(brand.phone)}</a>.</p>
   </div></section>
 `,
