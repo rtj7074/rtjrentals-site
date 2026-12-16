@@ -317,4 +317,37 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: 16px; display
 .hero-dot { width: 9px; height: 9px; border-radius: 999px; border: 0; padding: 0; background: rgba(255,255,255,.45); cursor: pointer; transition: width .25s ease, background .25s ease; }
 .hero-dot.active { width: 24px; background: #fff; }
 .form-status { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--tint); color: var(--brand); font-size: .92rem; }
+
+/* Defensive logo sizing (prevents oversized logo on any cached HTML) */
+.site-header img { max-height: 40px; width: auto; }
+
+/* Availability page switcher pills & clean full-width Hospitable MPS container */
+.market-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.market-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65em 1.25em;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.market-pill:hover { border-color: var(--brand); color: var(--brand); }
+.market-pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.mps-section { padding: 24px 0 64px; }
+.mps-hint { font-size: .92rem; color: var(--muted); margin-bottom: 14px; }
+.mps-host {
+  width: 100%;
+  overflow: visible;
+}
+.mps-host hosp-widget,
+.mps-host hospitable-direct-mps {
+  display: block;
+  width: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none !important; transition: opacity .4s ease !important; } }

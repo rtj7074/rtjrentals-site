@@ -5,6 +5,7 @@ const root = path.resolve(import.meta.dirname);
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'site.json'), 'utf8'));
 const dist = path.join(root, 'dist');
 const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '');
+const ASSET_V = Date.now().toString(36);
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
@@ -57,7 +58,7 @@ const layout = ({ title, description, activeNav = '', headExtra = '', bodyClass 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/styles.css?v=${ASSET_V}">
 ${headExtra}
 </head>
 <body class="${bodyClass}">
@@ -88,7 +89,7 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="/">RTJ Rentals</a>
+        <a class="logo" href="/">RTJ <span>Rentals</span></a>
         <p style="margin-top:12px;">Furnished homes for corporate, relocation, insurance and extended stays in College Park, Douglasville and Rock Hill.</p>
         <p class="foot-rating">&#9733; ${avgRating} &middot; ${totalReviews} verified guest reviews</p>
       </div>
@@ -111,7 +112,7 @@ ${body}
     <div class="legal"><span>&copy; ${brand.copyrightYear} RTJ Rentals LLC</span><span><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></span></div>
   </div>
 </footer>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
 
@@ -438,7 +439,17 @@ for (const p of properties) {
 }
 
 // 3. AVAILABILITY PAGES (live Hospitable multi-property search)
+const gaCount = properties.filter((p) => p.marketKey === 'ga').length;
+const scCount = properties.filter((p) => p.marketKey === 'sc').length;
+
 const availabilityPage = (slug, heading, sub, widgetId, activeTab) => {
+  const filtered =
+    activeTab === 'ga'
+      ? orderedProps.filter((p) => p.marketKey === 'ga')
+      : activeTab === 'sc'
+        ? orderedProps.filter((p) => p.marketKey === 'sc')
+        : orderedProps;
+
   writePage(`${slug}/index.html`, layout({
     title: heading,
     description: sub,
@@ -450,17 +461,27 @@ const availabilityPage = (slug, heading, sub, widgetId, activeTab) => {
       <div class="eyebrow">Live availability</div>
       <h1>${esc(heading)}</h1>
       <p class="lead">${esc(sub)}</p>
-      <div class="actions-row" style="margin-top:20px;">
-        <a class="btn ${activeTab === 'all' ? 'btn-dark' : 'btn-outline'}" href="/availability/">All locations (${properties.length})</a>
-        <a class="btn ${activeTab === 'ga' ? 'btn-dark' : 'btn-outline'}" href="/availability-georgia/">Georgia</a>
-        <a class="btn ${activeTab === 'sc' ? 'btn-dark' : 'btn-outline'}" href="/availability-south-carolina/">Rock Hill, SC</a>
+      <div class="market-pills" role="navigation" aria-label="Filter by market">
+        <a class="market-pill ${activeTab === 'all' ? 'active' : ''}" href="/availability/">All locations (${properties.length})</a>
+        <a class="market-pill ${activeTab === 'ga' ? 'active' : ''}" href="/availability-georgia/">Georgia (${gaCount})</a>
+        <a class="market-pill ${activeTab === 'sc' ? 'active' : ''}" href="/availability-south-carolina/">Rock Hill, SC (${scCount})</a>
       </div>
     </div>
   </section>
-  <section style="padding-top:24px;">
+  <section class="mps-section">
     <div class="wrap">
-      <div class="card" style="padding:20px;">
-        <hospitable-direct-mps identifier="${widgetId}" type="custom"></hospitable-direct-mps>
+      <p class="mps-hint">Pick your check-in and check-out dates below and click <strong>Search</strong> for instant live availability and direct pricing.</p>
+      <div class="mps-host">
+        <hospitable-direct-mps identifier="${widgetId}" type="custom" full-screen-mode="false"></hospitable-direct-mps>
+      </div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <div class="eyebrow">Or browse directly</div>
+      <h2>${activeTab === 'ga' ? 'Our Georgia homes' : activeTab === 'sc' ? 'Our Rock Hill, SC homes' : 'All 11 RTJ Rentals homes'}</h2>
+      <div class="listings">
+        ${filtered.map(listingCardHtml).join('')}
       </div>
     </div>
   </section>
