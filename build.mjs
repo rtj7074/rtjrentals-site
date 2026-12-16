@@ -101,7 +101,7 @@ const layout = ({ title, description, activeNav = '', headExtra = '', bodyClass 
         <div>
           <h4>Company</h4>
           <ul>
-            <li><a href="/about/">About Rodlyn &amp; Tanya</a></li>
+            <li><a href="/about/">About Us</a></li>
             <li><a href="/reviews/">5-Star Guest Reviews</a></li>
             <li><a href="/contact/">Request a Custom Quote</a></li>
           </ul>
@@ -252,7 +252,7 @@ writePage('index.html', layout({
           </div>
           <div class="trust-item">
             <strong>Direct Owner Support</strong>
-            <span>Message or call Rodlyn &amp; Tanya directly at ${esc(brand.phone)}—no call centers.</span>
+            <span>Message or call our team directly at ${esc(brand.phone)}—no call centers.</span>
           </div>
         </div>
       </div>
@@ -342,7 +342,7 @@ writePage('index.html', layout({
       <div class="container split">
         <div>
           <span class="eyebrow">Meet Your Hosts</span>
-          <h2 style="font-size:clamp(1.7rem,2.8vw,2.25rem);margin-bottom:0.85rem;">Hosted Personally by Rodlyn &amp; Tanya</h2>
+          <h2 style="font-size:clamp(1.7rem,2.8vw,2.25rem);margin-bottom:0.85rem;">Personally Hosted by RTJ Rentals</h2>
           <p style="color:var(--ink-muted);margin:0 0 1rem;">RTJ Rentals started with a simple belief: temporary living should never mean compromising on comfort. We personally maintain every home so corporate travelers, relocating families, and displaced insurance policyholders feel settled from day one.</p>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.4rem;">
             <a class="btn btn-outline" href="/about/">Our Story</a>
@@ -420,7 +420,7 @@ for (const p of properties) {
               <div class="guest-fav-box">
                 <div>
                   <strong>Book direct &amp; skip platform service fees</strong>
-                  <span>Reserve directly with owners Rodlyn &amp; Tanya for instant confirmation and the lowest total price.</span>
+                  <span>Reserve directly with RTJ Rentals for instant confirmation and the lowest total price.</span>
                 </div>
                 ${p.rating ? `<strong style="font-size:1.25rem;flex-shrink:0;">&#9733; ${Number(p.rating).toFixed(2).replace(/\.00$/, '.0')}</strong>` : ''}
               </div>
@@ -432,7 +432,7 @@ for (const p of properties) {
                 </div>
                 <div class="highlight-row">
                   <div class="highlight-icon" aria-hidden="true">&#127968;</div>
-                  <div><strong>Hosted by Rodlyn &amp; Tanya</strong><span>Responsive, hands-on owners dedicated to comfortable stays.</span></div>
+                  <div><strong>Hosted by RTJ Rentals</strong><span>Responsive, hands-on local hosts dedicated to comfortable stays.</span></div>
                 </div>
                 <div class="highlight-row">
                   <div class="highlight-icon" aria-hidden="true">&#128188;</div>
@@ -674,7 +674,7 @@ writePage('contact/index.html', layout({
           <div id="form-status" class="form-status" role="status"></div>
         </form>
         <div style="display:grid;gap:1.2rem;">
-          <div class="form-card"><span class="eyebrow">Call or Text</span><h3 style="font-size:1.3rem;margin-bottom:0.35rem;"><a href="${brand.phoneHref}">${esc(brand.phone)}</a></h3><p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Speak directly with Rodlyn &amp; Tanya to book over the phone or arrange corporate/insurance stays.</p></div>
+          <div class="form-card"><span class="eyebrow">Call or Text</span><h3 style="font-size:1.3rem;margin-bottom:0.35rem;"><a href="${brand.phoneHref}">${esc(brand.phone)}</a></h3><p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Speak directly with the RTJ Rentals team to book over the phone or arrange corporate/insurance stays.</p></div>
           <div class="form-card"><span class="eyebrow">Email</span><h3 style="font-size:1.3rem;margin-bottom:0.35rem;"><a href="mailto:${esc(brand.email)}">${esc(brand.email)}</a></h3><p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">Quick responses for all booking questions, quote requests, and insurance housing inquiries.</p></div>
         </div>
       </div>
@@ -719,7 +719,7 @@ writePage('terms/index.html', layout({
       <div class="container" style="max-width:780px;">
         <p>All direct reservations at RTJ Rentals LLC properties are subject to the house rules, occupancy limits, and cancellation policy displayed prior to checkout in the Hospitable booking flow.</p>
         <p>Guests agree to respect quiet hours, refrain from indoor smoking or unauthorized parties/events, and follow the posted maximum guest count for each home. For corporate, insurance (ALE), or 30+ day stays, any written lease or housing agreement supersedes standard short-term checkout terms.</p>
-        <p>Questions before booking? Reach Rodlyn &amp; Tanya at <a href="mailto:${esc(brand.email)}" style="text-decoration:underline;">${esc(brand.email)}</a> or <a href="${brand.phoneHref}" style="text-decoration:underline;">${esc(brand.phone)}</a>.</p>
+        <p>Questions before booking? Reach the RTJ Rentals team at <a href="mailto:${esc(brand.email)}" style="text-decoration:underline;">${esc(brand.email)}</a> or <a href="${brand.phoneHref}" style="text-decoration:underline;">${esc(brand.phone)}</a>.</p>
       </div>
     </section>
   `,
