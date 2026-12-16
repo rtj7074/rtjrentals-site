@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:56:18.105Z",
+  "updatedAt": "2026-12-16T21:57:42.109Z",
   "window": [
     "2026-12-16",
     "2027-06-14"
@@ -103,6 +103,15 @@
       "maxGuests": 12,
       "minStay": 28,
       "photo": "/assets/images/suite-15-4-bed-2-bath-cute-condo/1.jpeg"
+    },
+    {
+      "slug": "extended-stay-furnished-apt-atl-airport-9b",
+      "title": "Extended-Stay Furnished Apt - ATL Airport (9B)",
+      "city": "college-park",
+      "beds": 2,
+      "maxGuests": 6,
+      "minStay": 2,
+      "photo": "/assets/images/extended-stay-furnished-apt-atl-airport-9b/1.jpeg"
     }
   ],
   "blocked": {
@@ -181,6 +190,12 @@
       [
         "2026-12-16",
         "2026-12-26"
+      ]
+    ],
+    "extended-stay-furnished-apt-atl-airport-9b": [
+      [
+        "2027-03-05",
+        "2027-03-07"
       ]
     ]
   }

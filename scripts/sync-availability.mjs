@@ -134,6 +134,7 @@ async function main() {
       (p.slug === 'adams-apts-5-mins-to-atl-unit-3a' && byName.get(norm('3553A'))) ||
       (p.slug === 'mins-to-airport-extended-stay-3b' && byName.get(norm('3553B'))) ||
       (p.slug === 'mins-to-airport-extended-stay-9a' && byName.get(norm('3559A'))) ||
+      (p.slug === 'extended-stay-furnished-apt-atl-airport-9b' && byName.get(norm('3559B'))) ||
       (p.slug === '4-bedrooms-near-the-atlanta-airport' && byName.get(norm('3553x'))) ||
       (p.slug === 'suite-14-4-bed-2-bath-condo-suite' && byName.get(norm('144XRV'))) ||
       (p.slug === 'suite-15-4-bed-2-bath-cute-condo' && byName.get(norm('145XRW'))) ||

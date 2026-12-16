@@ -557,7 +557,7 @@ const availabilityPage = (slug, heading, sub, widgetId, activeTab) => {
   <section id="browse-all" class="alt">
     <div class="wrap">
       <div class="eyebrow">Or browse directly</div>
-      <h2>${activeTab === 'ga' ? 'Our Georgia homes' : activeTab === 'sc' ? 'Our Rock Hill, SC homes' : 'All 11 RTJ Rentals homes'}</h2>
+      <h2>${activeTab === 'ga' ? 'Our Georgia homes' : activeTab === 'sc' ? 'Our Rock Hill, SC homes' : `All ${properties.length} RTJ Rentals homes`}</h2>
       <div class="listings">
         ${filtered.map(listingCardHtml).join('')}
       </div>

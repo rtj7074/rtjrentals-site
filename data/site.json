@@ -1057,7 +1057,18 @@
         "children_allowed": true,
         "infants_allowed": true
       },
-      "roomDetails": [],
+      "roomDetails": [
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": false
+        },
+        {
+          "type": "backyard",
+          "beds": [],
+          "private": false
+        }
+      ],
       "isMultiUnit": true
     },
     {
@@ -1504,6 +1515,145 @@
         }
       ],
       "isMultiUnit": true
+    },
+    {
+      "wpId": 0,
+      "hospitableId": "1583532",
+      "slug": "extended-stay-furnished-apt-atl-airport-9b",
+      "title": "Extended-Stay Furnished Apt - ATL Airport (9B)",
+      "beds": 2,
+      "baths": 1,
+      "type": "Apartment",
+      "city": "College Park",
+      "state": "Georgia",
+      "market": "Atlanta Airport, GA",
+      "marketKey": "ga",
+      "description": "Take a break and unwind at this peaceful oasis. Across the street is the historic College Park Cemetery, a quiet, tree-shaded part of the neighborhood's history.\n\nThe apartment is in College Park, minutes from Hartsfield-Jackson Atlanta Airport. Across the street is the historic College Park Cemetery, a quiet, tree-shaded part of the neighborhood's history.",
+      "features": [
+        "Ac",
+        "Bed Linens",
+        "Carbon Monoxide Detector",
+        "Ceiling Fan",
+        "Coffee",
+        "Coffee Maker",
+        "Cooking Basics",
+        "Dishes And Silverware",
+        "Dishwasher",
+        "Dryer",
+        "Essentials",
+        "Fire Extinguisher",
+        "Free On Premise Parking",
+        "Freezer",
+        "Garden",
+        "Hair Dryer",
+        "Hangers",
+        "Heating",
+        "Hot Water",
+        "Iron",
+        "Kitchen",
+        "Laptop Friendly Workspace",
+        "Laundromat Nearby",
+        "Long Term Stays Allowed",
+        "Luggage Dropoff Allowed",
+        "Microwave",
+        "Oven",
+        "Patio",
+        "Private Entrance",
+        "Refrigerator",
+        "Room Darkening Shades",
+        "Shampoo",
+        "Smoke Detector",
+        "Stove",
+        "Street Parking",
+        "Tv",
+        "Washer",
+        "Wifi",
+        "Wine Glasses"
+      ],
+      "photos": [
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/1.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/2.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/3.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/4.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/5.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/6.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/7.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/8.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/9.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/10.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/11.jpeg",
+        "/assets/images/extended-stay-furnished-apt-atl-airport-9b/12.jpeg"
+      ],
+      "maxGuests": 6,
+      "totalBeds": 2,
+      "checkin": "15:00",
+      "checkout": "11:00",
+      "houseRules": {
+        "pets_allowed": true,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "roomDetails": [
+        {
+          "type": "full_bathroom",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "bedroom",
+          "beds": [
+            {
+              "type": "queen_bed",
+              "quantity": 1
+            }
+          ],
+          "private": true
+        },
+        {
+          "type": "balcony",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "living_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "kitchen",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "dining_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "laundry_room",
+          "beds": [],
+          "private": true
+        },
+        {
+          "type": "exterior",
+          "beds": [],
+          "private": true
+        }
+      ],
+      "rating": 3.9,
+      "reviewCount": 10
     }
   ],
   "reviews": [
@@ -1612,7 +1762,7 @@
       "user": "Michele",
       "rating": 5,
       "date": "2023-12-30",
-      "property": "Cute Condo in Rock Hill-57",
+      "property": "Extended-Stay Furnished Condo - Rock Hill, SC (57)",
       "text": "Great, responsive host and clean condo! Close to many nearby restaurants and has a full kitchen to cook at home. Perfect for any traveling professionals. This condo has everything you need."
     },
     {
@@ -1630,7 +1780,7 @@
       "user": "Veronica",
       "rating": 5,
       "date": "2024-11-23",
-      "property": "Cute Condo in Rock Hill-53",
+      "property": "Extended-Stay Furnished Condo - Rock Hill, SC (53)",
       "text": "Highly recommend! Everything was exactly as described. Location was close to shopping & eateries. Host was very responsive and kind. The Bryan’s - Tennessee"
     },
     {
@@ -1639,7 +1789,7 @@
       "user": "David",
       "rating": 5,
       "date": "2025-10-20",
-      "property": "Cute Condo in Rock Hill-57",
+      "property": "Extended-Stay Furnished Condo - Rock Hill, SC (57)",
       "text": "It was a peaceful condo with everything I needed for my stay. It was extremely quiet at night..basically no sound."
     },
     {
@@ -1666,7 +1816,7 @@
       "user": "Katie",
       "rating": 5,
       "date": "2019-07-15",
-      "property": "Cute Condo in Rock Hill-57",
+      "property": "Extended-Stay Furnished Condo - Rock Hill, SC (57)",
       "text": "We typically stay in a hotel when we visit Winthrop, but I decided to look around for an Airbnb. I'm so glad we did. This condo is amazing, and the location was close enough to everything. It's quiet, clean, and stylish. The beds are so comfortable that we hated to wake up."
     }
   ]
