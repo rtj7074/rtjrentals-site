@@ -1,3 +1,29 @@
+// Hero moving slideshow (Ken Burns zoom + crossfade)
+const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+if (heroSlides.length > 1) {
+  let idx = 0;
+  let timer = null;
+  const go = (next) => {
+    heroSlides[idx].classList.remove('active');
+    if (heroDots[idx]) heroDots[idx].classList.remove('active');
+    idx = (next + heroSlides.length) % heroSlides.length;
+    heroSlides[idx].classList.add('active');
+    if (heroDots[idx]) heroDots[idx].classList.add('active');
+  };
+  const start = () => {
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 6000);
+  };
+  heroDots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      go(i);
+      start();
+    });
+  });
+  start();
+}
+
 // Mobile navigation toggle
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');

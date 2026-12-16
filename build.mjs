@@ -41,7 +41,7 @@ const layout = ({ title, description, activeNav = '', headExtra = '', bodyClass 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23FFFFFF'%3ERTJ%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   ${headExtra}
 </head>
@@ -73,9 +73,9 @@ const layout = ({ title, description, activeNav = '', headExtra = '', bodyClass 
     <div class="container">
       <div class="footer-grid">
         <div>
-          <strong class="serif" style="color:var(--ink);font-size:1.25rem;display:block;margin-bottom:0.5rem;">${esc(brand.name)}</strong>
-          <p style="margin:0 0 0.85rem;font-size:0.88rem;">${esc(brand.tagline)}. Furnished corporate housing, insurance stays, and extended-stay homes in Atlanta (GA) and Rock Hill / Charlotte (SC).</p>
-          <p style="margin:0;font-size:0.88rem;color:var(--ink);">
+          <strong class="serif" style="color:#fff;font-size:1.3rem;display:block;margin-bottom:0.55rem;">${esc(brand.name)}</strong>
+          <p style="margin:0 0 0.85rem;font-size:0.9rem;">${esc(brand.tagline)}. Furnished corporate housing, insurance stays, and extended-stay homes in Atlanta (GA) and Rock Hill / Charlotte (SC).</p>
+          <p style="margin:0;font-size:0.9rem;color:#fff;">
             <a href="${brand.phoneHref}">${esc(brand.phone)}</a> &middot;
             <a href="mailto:${esc(brand.email)}">${esc(brand.email)}</a>
           </p>
@@ -169,7 +169,16 @@ const reviewCardHtml = (r) => `
   </article>`;
 
 // 1. HOMEPAGE
-const heroImg = properties.find((p) => p.slug === 'suite-14-4-bed-2-bath-condo-suite')?.photos[0] || properties[0]?.photos[0] || '';
+const heroSlugs = [
+  'suite-14-4-bed-2-bath-condo-suite',
+  'monthly-stays-pine-ln-extended-stay',
+  '4-bedrooms-near-the-atlanta-airport',
+  'cute-condo-in-rock-hill-57',
+  'suite-15-4-bed-2-bath-cute-condo',
+];
+const heroSlides = heroSlugs
+  .map((s) => properties.find((p) => p.slug === s)?.photos[0])
+  .filter(Boolean);
 const storyImg = properties.find((p) => p.slug === 'monthly-stays-pine-ln-extended-stay')?.photos[0] || properties[1]?.photos[0] || '';
 
 writePage('index.html', layout({
@@ -178,12 +187,15 @@ writePage('index.html', layout({
   activeNav: 'properties',
   headExtra: mpsScript,
   body: `
-    <section class="hero" style="background-image:url('${heroImg}')">
+    <section class="hero">
+      <div class="hero-slides" aria-hidden="true">
+        ${heroSlides.map((src, i) => `<div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image:url('${src}')"></div>`).join('')}
+      </div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="hero-pill">Book Direct &middot; Save 10&ndash;15% vs. Airbnb &amp; Vrbo</span>
-          <h1 class="serif">Where Every Stay Feels Like Home.</h1>
-          <p>Furnished corporate apartments, extended-stay condos, and 4-bedroom suites in Atlanta, GA and Rock Hill / Charlotte, SC.</p>
+          <span class="hero-pill">Atlanta, GA &middot; Rock Hill / Charlotte, SC &middot; Book Direct</span>
+          <h1>Where Every Stay Feels Like Home.</h1>
+          <p>Thoughtfully furnished corporate apartments, extended-stay condos, and 4-bedroom suites. Book direct to skip third-party service fees.</p>
         </div>
         <div class="hero-search-card">
           <div class="hero-search-label">
@@ -192,6 +204,9 @@ writePage('index.html', layout({
           </div>
           <hospitable-direct-mps identifier="${brand.hospitable.searchAllId}" type="custom" results-url="/availability/"></hospitable-direct-mps>
         </div>
+      </div>
+      <div class="hero-dots" aria-label="Hero photo controls">
+        ${heroSlides.map((_, i) => `<button class="hero-dot ${i === 0 ? 'active' : ''}" type="button" aria-label="Show hero photo ${i + 1}"></button>`).join('')}
       </div>
     </section>
 
@@ -279,29 +294,28 @@ writePage('index.html', layout({
     <section class="section" style="padding-top:0;">
       <div class="container">
         <div class="insurance-band">
-          <span class="eyebrow">Insurance &amp; ALE Housing</span>
-          <h2>Displaced by Home Damage? We Make Temporary Housing Simple.</h2>
-          <p>We work directly with families, insurance adjusters, and housing coordinators so you can move into a calm, fully stocked home fast—with zero guesswork.</p>
+          <div>
+            <span class="eyebrow">Insurance &amp; ALE Housing</span>
+            <h2>Displaced by Home Damage? We Make Temporary Housing Simple.</h2>
+            <p>We work directly with families, insurance adjusters, and housing coordinators so you can move into a calm, fully stocked home fast—with zero guesswork.</p>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="/contact/">Request Insurance Placement</a>
+              <a class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);" href="${brand.phoneHref}">Call ${esc(brand.phone)}</a>
+            </div>
+          </div>
           <div class="steps-grid">
             <div class="step-card">
               <div class="step-num">1</div>
-              <strong>Share Your Dates &amp; Family Size</strong>
-              <span>Call ${esc(brand.phone)} or send a quick message with your preferred area (Atlanta or Rock Hill / Charlotte) and bedroom needs.</span>
+              <div><strong>Share Your Dates &amp; Family Size</strong><span>Call ${esc(brand.phone)} or message us with your preferred area and bedroom needs.</span></div>
             </div>
             <div class="step-card">
               <div class="step-num">2</div>
-              <strong>Fast Paperwork &amp; Direct Billing</strong>
-              <span>We match an available home, provide W-9s and itemized invoices, and coordinate directly with your insurance carrier or ALE specialist.</span>
+              <div><strong>Fast Paperwork &amp; Direct Billing</strong><span>We match an available home, provide W-9s and invoices, and coordinate with your adjuster.</span></div>
             </div>
             <div class="step-card">
               <div class="step-num">3</div>
-              <strong>Move In &amp; Extend Easily</strong>
-              <span>Settle in with utilities, Wi-Fi, laundry, and full kitchens included—and extend month-to-month if repairs take longer than expected.</span>
+              <div><strong>Move In &amp; Extend Easily</strong><span>Utilities, Wi-Fi, laundry, and full kitchens included—extend month-to-month if needed.</span></div>
             </div>
-          </div>
-          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a class="btn btn-primary" href="/contact/">Request Insurance Placement</a>
-            <a class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" href="${brand.phoneHref}">Call ${esc(brand.phone)}</a>
           </div>
         </div>
       </div>
