@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:00:05.142Z",
+  "updatedAt": "2026-12-16T22:01:07.937Z",
   "window": [
     "2026-12-16",
     "2027-06-14"
@@ -47,7 +47,7 @@
       "city": "college-park",
       "beds": 2,
       "maxGuests": 6,
-      "minStay": 3,
+      "minStay": 4,
       "photo": "/assets/images/adams-apts-5-mins-to-atl-unit-3a/1.webp"
     },
     {
@@ -74,7 +74,7 @@
       "city": "college-park",
       "beds": 4,
       "maxGuests": 12,
-      "minStay": 3,
+      "minStay": 4,
       "photo": "/assets/images/4-bedrooms-near-the-atlanta-airport/1.webp"
     },
     {
@@ -110,7 +110,7 @@
       "city": "college-park",
       "beds": 2,
       "maxGuests": 6,
-      "minStay": 3,
+      "minStay": 2,
       "photo": "/assets/images/extended-stay-furnished-apt-atl-airport-9b/1.jpeg"
     }
   ],
