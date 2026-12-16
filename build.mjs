@@ -161,6 +161,52 @@ const orderedProps = [
   ...properties.filter((p) => cityKey(p) === 'rock-hill').sort((a, b) => b.beds - a.beds),
 ];
 
+// 3 clean Location cards for the homepage (Hospitable date/location search filters exact open units)
+const locationCards = [
+  {
+    cityKey: 'college-park',
+    maxBeds: 4,
+    href: '/availability-georgia/',
+    photo: properties.find((p) => p.slug === '4-bedrooms-near-the-atlanta-airport')?.photos[0] || '',
+    badge: '4 units · 2 to 4 beds',
+    title: 'College Park, GA · Near ATL',
+    sub: '5 minutes from Hartsfield-Jackson Airport',
+    specs: '2-bed apartments & 4-bed suite · Sleeps up to 12',
+    rating: '4.68',
+  },
+  {
+    cityKey: 'rock-hill',
+    maxBeds: 4,
+    href: '/availability-south-carolina/',
+    photo: properties.find((p) => p.slug === 'suite-14-4-bed-2-bath-condo-suite')?.photos[0] || '',
+    badge: '6 units · 2 to 4 beds',
+    title: 'Rock Hill, SC · Charlotte Metro',
+    sub: 'Half a mile from I-77 · 20 mins to Charlotte',
+    specs: '2-bed condos & 4-bed suites · Sleeps up to 12',
+    rating: '4.72',
+  },
+  {
+    cityKey: 'douglasville',
+    maxBeds: 3,
+    href: '/property/monthly-stays-pine-ln-extended-stay/',
+    photo: properties.find((p) => p.slug === 'monthly-stays-pine-ln-extended-stay')?.photos[0] || '',
+    badge: 'Private 3-bed home',
+    title: 'Douglasville, GA',
+    sub: 'Quiet residential street · Extended-stay ready',
+    specs: '3 bedrooms · 2 baths · Sleeps 8',
+    rating: '5.0',
+  },
+];
+
+const locationCardHtml = (loc) => `
+        <a class="listing" href="${loc.href}" data-city="${loc.cityKey}" data-beds="${loc.maxBeds}">
+          <figure><img src="${loc.photo}" alt="${esc(loc.title)}" loading="lazy"><span class="badge">${esc(loc.badge)}</span></figure>
+          <div class="l-top"><h3>${esc(loc.title)}</h3><span class="rating">&#9733; ${loc.rating}</span></div>
+          <div class="l-sub">${esc(loc.sub)}</div>
+          <div class="l-sub">${esc(loc.specs)}</div>
+          <div class="l-price">Pick dates to see open units &middot; <u>check availability</u></div>
+        </a>`;
+
 writePage('index.html', layout({
   title: 'Furnished stays in Atlanta & Rock Hill',
   description: 'Furnished homes near the Atlanta airport and in Rock Hill, SC for corporate, relocation, insurance and extended stays. Book direct with RTJ Rentals.',
@@ -207,7 +253,7 @@ writePage('index.html', layout({
   <section id="stays" class="stays">
     <div class="wrap">
       <nav class="cats" aria-label="Browse by type">
-        <button class="cat" type="button" aria-pressed="true" data-filter="all"><span aria-hidden="true">&#127968;</span>All stays</button>
+        <button class="cat" type="button" aria-pressed="true" data-filter="all"><span aria-hidden="true">&#127968;</span>All locations</button>
         <button class="cat" type="button" aria-pressed="false" data-filter="city:college-park"><span aria-hidden="true">&#9992;&#65039;</span>Near ATL airport</button>
         <button class="cat" type="button" aria-pressed="false" data-filter="city:rock-hill"><span aria-hidden="true">&#127795;</span>Rock Hill, SC</button>
         <button class="cat" type="button" aria-pressed="false" data-filter="city:douglasville"><span aria-hidden="true">&#127969;</span>Douglasville, GA</button>
@@ -215,10 +261,13 @@ writePage('index.html', layout({
         <a class="cat" href="/solutions/#insurance"><span aria-hidden="true">&#128737;&#65039;</span>Insurance stays</a>
         <a class="cat" href="/solutions/#corporate"><span aria-hidden="true">&#128188;</span>Corporate</a>
       </nav>
-      <div class="listings">
-        ${orderedProps.map(listingCardHtml).join('')}
+      <div class="listings three">
+        ${locationCards.map(locationCardHtml).join('')}
       </div>
-      <p class="count" aria-live="polite">Showing ${orderedProps.length} of ${orderedProps.length} stays</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;">
+        <p class="count" aria-live="polite" style="margin:0;">Showing 3 of 3 locations (${properties.length} total homes)</p>
+        <a class="link-btn" href="/availability/#browse-all">Or browse all ${properties.length} individual units &rarr;</a>
+      </div>
     </div>
   </section>
 
@@ -476,7 +525,7 @@ const availabilityPage = (slug, heading, sub, widgetId, activeTab) => {
       </div>
     </div>
   </section>
-  <section class="alt">
+  <section id="browse-all" class="alt">
     <div class="wrap">
       <div class="eyebrow">Or browse directly</div>
       <h2>${activeTab === 'ga' ? 'Our Georgia homes' : activeTab === 'sc' ? 'Our Rock Hill, SC homes' : 'All 11 RTJ Rentals homes'}</h2>

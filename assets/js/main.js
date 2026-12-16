@@ -47,7 +47,7 @@ function applyFilter(filter) {
     if (match) shown++;
   });
   catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-  if (countEl) countEl.textContent = `Showing ${shown} of ${listings.length} stays`;
+  if (countEl) countEl.textContent = `Showing ${shown} of ${listings.length} locations`;
 }
 
 if (catBtns.length && listings.length) {
