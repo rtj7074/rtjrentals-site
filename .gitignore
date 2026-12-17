@@ -5,3 +5,5 @@ dist/
 
 
 rtjrentals-bluehost.zip
+bluehost-cron/config.php
+bluehost-cron/rtj-sync.zip
