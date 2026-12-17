@@ -17,28 +17,11 @@ const siteJsonPath = path.join(root, 'data', 'site.json');
 const blocklistPath = path.join(root, 'data', 'review-blocklist.json');
 const envLocalPath = path.join(root, '.env.local');
 
-if (!process.env.HOSPITABLE_API_TOKEN && fs.existsSync(envLocalPath)) {
-  for (const line of fs.readFileSync(envLocalPath, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*HOSPITABLE_API_TOKEN\s*=\s*(.+?)\s*$/);
-    if (m) process.env.HOSPITABLE_API_TOKEN = m[1].replace(/^["']|["']$/g, '');
-  }
-}
-
-const token = process.env.HOSPITABLE_API_TOKEN?.trim();
-if (!token) {
-  console.error('Missing HOSPITABLE_API_TOKEN. Set it in redesign/.env.local or as an environment variable.');
-  process.exit(1);
-}
-
 const API_BASE = 'https://public.api.hospitable.com/v2';
-const HEADERS = {
-  Authorization: `Bearer ${token}`,
-  Accept: 'application/json',
-};
 
-const NEGATIVE_PATTERN = /\b(dirty|filthy|stain|stains|mold|smell|smelled|odor|roach|cockroach|bug|bugs|ant|ants|noise|noisy|loud|broken|didn'?t work|not working|refund|unfortunately|however|disappoint\w*|rude|unresponsive|never again|would not stay|wouldn'?t stay|avoid|unsafe|sketchy|issue|issues|problem|problems|complaint|terrible|horrible|worst|overpriced|only thing|wish there|could be better|needs? (?:some|a little|updating))\b/i;
+export const NEGATIVE_PATTERN = /\b(dirty|filthy|stain|stains|mold|smell|smelled|odor|roach|cockroach|bug|bugs|ant|ants|noise|noisy|loud|broken|didn'?t work|not working|refund|unfortunately|however|disappoint\w*|rude|unresponsive|never again|would not stay|wouldn'?t stay|avoid|unsafe|sketchy|issue|issues|problem|problems|complaint|terrible|horrible|worst|overpriced|only thing|wish there|could be better|needs? (?:some|a little|updating))\b/i;
 // Keep owner first names strictly on the About page
-const OWNER_NAME_PATTERN = /\b(tanya|rodlyn|rod)\b/i;
+export const OWNER_NAME_PATTERN = /\b(tanya|rodlyn|rod)\b/i;
 const GLOWING_WORDS = /\b(wonderful|amazing|awesome|fantastic|excellent|spotless|immaculate|clean|comfortable|cozy|home|responsive|welcoming|gracious|recommend|definitely|loved|peaceful|spacious|perfect|great host|super host|above and beyond|felt like home)\b/gi;
 
 const MIN_LENGTH = 85;
@@ -53,9 +36,9 @@ const PLATFORM_LABELS = {
   direct: 'Direct Booking',
 };
 
-async function apiGet(endpoint, retries = 2) {
+async function apiGet(endpoint, headers, retries = 2) {
   for (let attempt = 0; attempt <= retries; attempt++) {
-    const res = await fetch(`${API_BASE}${endpoint}`, { headers: HEADERS });
+    const res = await fetch(`${API_BASE}${endpoint}`, { headers });
     if (res.ok) return res.json();
     if (res.status >= 500 && attempt < retries) {
       await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
@@ -66,7 +49,7 @@ async function apiGet(endpoint, retries = 2) {
   }
 }
 
-function isGlowingReview(review, blocklist) {
+export function isGlowingReview(review, blocklist = new Set()) {
   const id = String(review.id || '');
   if (id && blocklist.has(id)) return false;
 
@@ -87,7 +70,7 @@ function isGlowingReview(review, blocklist) {
   return true;
 }
 
-function scoreReview(r) {
+export function scoreReview(r) {
   const praiseHits = (r.text.match(GLOWING_WORDS) || []).length;
   const year = Number((r.date || '2020').slice(0, 4)) || 2020;
   const recencyBonus = Math.max(0, year - 2022) * 2.5;
@@ -95,7 +78,7 @@ function scoreReview(r) {
   return praiseHits * 2 + recencyBonus + lengthBonus;
 }
 
-function normalizeReview(review, propertyName) {
+export function normalizeReview(review, propertyName) {
   const rawPlatform = String(review.platform || 'verified').toLowerCase();
   const source = PLATFORM_LABELS[rawPlatform] || 'Verified Guest';
   const rawDate = review.reviewed_at || review.created_at || review.date || '';
@@ -121,11 +104,11 @@ function normalizeName(s = '') {
   return String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-async function fetchAllProperties() {
+async function fetchAllProperties(headers) {
   const properties = [];
   let page = 1;
   while (true) {
-    const json = await apiGet(`/properties?per_page=50&page=${page}`);
+    const json = await apiGet(`/properties?per_page=50&page=${page}`, headers);
     const batch = json.data || [];
     properties.push(...batch);
     const lastPage = json.meta?.last_page || 1;
@@ -135,11 +118,11 @@ async function fetchAllProperties() {
   return properties;
 }
 
-async function fetchPropertyReviews(propertyUuid) {
+async function fetchPropertyReviews(propertyUuid, headers) {
   const reviews = [];
   let page = 1;
   while (page <= 6) {
-    const json = await apiGet(`/properties/${propertyUuid}/reviews?per_page=50&page=${page}&include=guest`);
+    const json = await apiGet(`/properties/${propertyUuid}/reviews?per_page=50&page=${page}&include=guest`, headers);
     const batch = json.data || [];
     reviews.push(...batch);
     const lastPage = json.meta?.last_page || 1;
@@ -150,6 +133,22 @@ async function fetchPropertyReviews(propertyUuid) {
 }
 
 async function main() {
+  if (!process.env.HOSPITABLE_API_TOKEN && fs.existsSync(envLocalPath)) {
+    for (const line of fs.readFileSync(envLocalPath, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^\s*HOSPITABLE_API_TOKEN\s*=\s*(.+?)\s*$/);
+      if (m) process.env.HOSPITABLE_API_TOKEN = m[1].replace(/^["']|["']$/g, '');
+    }
+  }
+  const token = process.env.HOSPITABLE_API_TOKEN?.trim();
+  if (!token) {
+    console.error('Missing HOSPITABLE_API_TOKEN. Set it in redesign/.env.local or as an environment variable.');
+    process.exit(1);
+  }
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/json',
+  };
+
   const blocklist = new Set(
     fs.existsSync(blocklistPath)
       ? JSON.parse(fs.readFileSync(blocklistPath, 'utf8'))
@@ -159,7 +158,7 @@ async function main() {
   const siteData = JSON.parse(fs.readFileSync(siteJsonPath, 'utf8'));
 
   console.log('Fetching properties from Hospitable Public API v2...');
-  const apiProps = await fetchAllProperties();
+  const apiProps = await fetchAllProperties(headers);
   console.log(`Found ${apiProps.length} properties. Pulling reviews & metadata...`);
 
   const glowing = [];
@@ -172,7 +171,7 @@ async function main() {
 
   for (const prop of apiProps) {
     try {
-      const propReviews = await fetchPropertyReviews(prop.id);
+      const propReviews = await fetchPropertyReviews(prop.id, headers);
       let sum = 0;
       let cnt = 0;
       for (const r of propReviews) {
@@ -210,20 +209,10 @@ async function main() {
 
   // Enrich each local property with real Hospitable ratings, guest capacity, rooms, and rules
   for (const p of siteData.properties) {
+    if (p.bookable === false) continue;
     const match =
-      statsByNormName.get(normalizeName(p.title)) ||
-      (p.slug === 'extended-stay-furnished-condo-rock-hill-sc-45' && statsByNormName.get(normalizeName('1445RV'))) ||
-      (p.slug === 'cute-condo-in-rock-hill-49' && statsByNormName.get(normalizeName('1449RV'))) ||
-      (p.slug === 'cute-condo-in-rock-hill-53' && statsByNormName.get(normalizeName('1453RW'))) ||
-      (p.slug === 'cute-condo-in-rock-hill-57' && statsByNormName.get(normalizeName('1457RW'))) ||
-      (p.slug === 'adams-apts-5-mins-to-atl-unit-3a' && statsByNormName.get(normalizeName('3553A'))) ||
-      (p.slug === 'mins-to-airport-extended-stay-3b' && statsByNormName.get(normalizeName('3553B'))) ||
-      (p.slug === 'mins-to-airport-extended-stay-9a' && statsByNormName.get(normalizeName('3559A'))) ||
-      (p.slug === 'extended-stay-furnished-apt-atl-airport-9b' && statsByNormName.get(normalizeName('3559B'))) ||
-      (p.slug === '4-bedrooms-near-the-atlanta-airport' && statsByNormName.get(normalizeName('3553x'))) ||
-      (p.slug === 'suite-14-4-bed-2-bath-condo-suite' && statsByNormName.get(normalizeName('144XRV'))) ||
-      (p.slug === 'suite-15-4-bed-2-bath-cute-condo' && statsByNormName.get(normalizeName('145XRW'))) ||
-      (p.slug === 'monthly-stays-pine-ln-extended-stay' && statsByNormName.get(normalizeName('Monthly Stays @ Pine Ln')));
+      (p.hospitableNickname && statsByNormName.get(normalizeName(p.hospitableNickname))) ||
+      statsByNormName.get(normalizeName(p.title));
     if (match) {
       p.rating = match.rating;
       p.reviewCount = match.reviewCount;
@@ -257,7 +246,9 @@ async function main() {
   execFileSync(process.execPath, [path.join(root, 'build.mjs')], { stdio: 'inherit' });
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

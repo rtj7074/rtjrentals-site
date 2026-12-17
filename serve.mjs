@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   } else if (!fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
     filePath = filePath + '.html';
   }
-  if (!filePath.startsWith(dist) || !fs.existsSync(filePath)) {
+  if ((!filePath.startsWith(dist + path.sep) && filePath !== dist) || !fs.existsSync(filePath)) {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     return res.end('Not found');
   }

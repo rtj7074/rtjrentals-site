@@ -19,13 +19,27 @@ if (heroSlides.length > 1) {
   start();
 }
 
-// Mobile menu toggle
+// Mobile menu toggle (with Escape, outside-click, and link-click dismissal)
 const menuBtn = document.querySelector('.menu-toggle');
 const navEl = document.getElementById('nav');
 if (menuBtn && navEl) {
-  menuBtn.addEventListener('click', () => {
+  const closeMenu = () => {
+    navEl.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  };
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     const open = navEl.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navEl.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navEl.classList.contains('open')) closeMenu();
+  });
+  document.addEventListener('click', (e) => {
+    if (navEl.classList.contains('open') && !navEl.contains(e.target) && !menuBtn.contains(e.target)) {
+      closeMenu();
+    }
   });
 }
 
@@ -59,7 +73,7 @@ function isUnitFree(slug, checkin, checkout) {
 
 function matchLocationUnit(city, checkin, checkout, guests) {
   const nights = nightsBetween(checkin, checkout);
-  const cityUnits = (availData?.units || []).filter((u) => u.city === city);
+  const cityUnits = (availData?.units || []).filter((u) => u.bookable !== false && u.city === city);
   const fitsGroup = cityUnits
     .filter((u) => u.maxGuests >= guests)
     .sort((a, b) => a.maxGuests - b.maxGuests || a.beds - b.beds);
@@ -100,6 +114,26 @@ function renderLocations() {
     const defaultHref = card.dataset.defaultHref;
 
     card.classList.remove('available', 'booked');
+
+    // Inquiry-only locations (bookable: false) — NEVER show "Available" or "Booked"
+    if (card.dataset.bookable === 'false') {
+      if (img && defaultImg) img.src = defaultImg;
+      card.dataset.needsDates = 'false';
+      if (dated) {
+        const params = new URLSearchParams({
+          market: card.dataset.market || 'Not sure yet',
+          checkin,
+          checkout,
+          adults: String(adults),
+        });
+        card.href = `${base}/contact/?${params.toString()}`;
+        if (statusEl) statusEl.innerHTML = '<u>Request these dates &rarr;</u>';
+      } else {
+        card.href = defaultHref;
+        if (statusEl) statusEl.innerHTML = 'New home &middot; <u>request dates &rarr;</u>';
+      }
+      return;
+    }
 
     if (!dated) {
       // Nice-to-have #4: reset card photo when dates are cleared
@@ -186,6 +220,7 @@ if (pillForm && locCards.length) {
     const mapCity = {
       'College Park': 'city:college-park',
       Douglasville: 'city:douglasville',
+      Cartersville: 'city:cartersville',
       'Rock Hill': 'city:rock-hill',
       all: 'all',
     };
@@ -199,6 +234,7 @@ if (pillForm && locCards.length) {
     const mapCity = {
       'College Park': 'city:college-park',
       Douglasville: 'city:douglasville',
+      Cartersville: 'city:cartersville',
       'Rock Hill': 'city:rock-hill',
       all: 'all',
     };
@@ -247,13 +283,24 @@ if (pillForm && locCards.length) {
     });
 }
 
-// Property photo dialog
+// Property photo dialog (with keyboard access on thumbnails and backdrop click dismissal)
 const photoDialog = document.getElementById('photos-dialog');
 const showAllBtn = document.getElementById('show-all-photos');
 if (photoDialog) {
   if (showAllBtn) showAllBtn.addEventListener('click', () => photoDialog.showModal());
   document.querySelectorAll('.gallery img').forEach((img) => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
     img.addEventListener('click', () => photoDialog.showModal());
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        photoDialog.showModal();
+      }
+    });
+  });
+  photoDialog.addEventListener('click', (e) => {
+    if (e.target === photoDialog) photoDialog.close();
   });
 }
 
@@ -269,23 +316,86 @@ if (amenitiesBtn) {
   });
 }
 
-// Contact form mailto handler
+// Contact form: pre-fill from URL params (?market=...&checkin=...&checkout=...&adults=...&property=...) + mailto handler
 const contactForm = document.getElementById('inquiry-form');
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+  const qp = new URLSearchParams(window.location.search);
+  const marketParam = qp.get('market');
+  if (marketParam && contactForm.market) {
+    const opt = Array.from(contactForm.market.options).find(
+      (o) => o.value.toLowerCase().includes(marketParam.toLowerCase()) || o.text.toLowerCase().includes(marketParam.toLowerCase())
+    );
+    if (opt) contactForm.market.value = opt.value;
+  }
+  const ci = qp.get('checkin');
+  const co = qp.get('checkout');
+  const ad = qp.get('adults');
+  if ((ci || co || ad) && contactForm.dates) {
+    const parts = [];
+    if (ci && co) parts.push(`${ci} to ${co}`);
+    else if (ci) parts.push(`Check-in ${ci}`);
+    if (ad) parts.push(`${ad} guest${Number(ad) === 1 ? '' : 's'}`);
+    contactForm.dates.value = parts.join(', ');
+  }
+  const propParam = qp.get('property');
+  if (propParam && contactForm.message && !contactForm.message.value) {
+    contactForm.message.value = `I'm interested in booking ${propParam}.`;
+  }
+
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(contactForm);
-    const subject = encodeURIComponent(`RTJ Rentals Inquiry — ${d.get('stay_type') || 'General'}`);
-    const body = encodeURIComponent(
-      `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone') || 'N/A'}\n` +
-      `Stay Type: ${d.get('stay_type')}\nMarket: ${d.get('market')}\nDates / Guests: ${d.get('dates') || 'Flexible'}\n\n` +
-      `Message:\n${d.get('message')}`
-    );
     const st = document.getElementById('form-status');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const endpoint = contactForm.getAttribute('action') || '/contact-submit.php';
+
+    if (submitBtn) submitBtn.disabled = true;
     if (st) {
       st.hidden = false;
-      st.textContent = 'Opening your email app with your pre-filled inquiry to info@rtjrentals.com (or call 770-990-7672).';
+      st.classList.remove('is-error');
+      st.textContent = 'Sending your inquiry…';
     }
-    window.location.href = `mailto:info@rtjrentals.com?subject=${subject}&body=${body}`;
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: d,
+        headers: { Accept: 'application/json' },
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          if (st) {
+            st.classList.remove('is-error');
+            st.textContent = 'Thank you — your inquiry has been sent to info@rtjrentals.com. We will reply promptly (or call 770-990-7672).';
+          }
+          contactForm.reset();
+          return;
+        }
+        if (res.status >= 400 && res.status < 500 && json.error) {
+          if (st) {
+            st.classList.add('is-error');
+            st.textContent = json.error;
+          }
+          return;
+        }
+      }
+      throw new Error('Endpoint unavailable');
+    } catch {
+      const subject = encodeURIComponent(`RTJ Rentals Inquiry — ${d.get('stay_type') || 'General'}`);
+      const body = encodeURIComponent(
+        `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone') || 'N/A'}\n` +
+        `Stay Type: ${d.get('stay_type')}\nMarket: ${d.get('market')}\nDates / Guests: ${d.get('dates') || 'Flexible'}\n\n` +
+        `Message:\n${d.get('message')}`
+      );
+      if (st) {
+        st.hidden = false;
+        st.textContent = 'Opening your email app with your pre-filled inquiry to info@rtjrentals.com (or call 770-990-7672).';
+      }
+      window.location.href = `mailto:info@rtjrentals.com?subject=${subject}&body=${body}`;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }

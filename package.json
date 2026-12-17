@@ -1,0 +1,12 @@
+{
+  "name": "rtjrentals-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test scripts/test-*.mjs",
+    "serve": "node serve.mjs",
+    "sync:availability": "node scripts/sync-availability.mjs",
+    "sync:reviews": "node scripts/sync-reviews.mjs"
+  }
+}

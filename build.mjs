@@ -24,10 +24,20 @@ const esc = (s = '') =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const writePage = (relPath, html) => {
+const sitemapPaths = [];
+
+const writePage = (relPath, html, { includeInSitemap = true } = {}) => {
   const full = path.join(dist, relPath);
+  const canonicalPath = relPath === 'index.html' ? '/' : '/' + relPath.replace(/\/index\.html$/, '/');
+  let outHtml = html;
+  if (!BASE && includeInSitemap) {
+    sitemapPaths.push(canonicalPath);
+    if (!outHtml.includes('rel="canonical"')) {
+      outHtml = outHtml.replace('</head>', `<link rel="canonical" href="https://rtjrentals.com${canonicalPath}">\n</head>`);
+    }
+  }
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, html, 'utf8');
+  fs.writeFileSync(full, outHtml, 'utf8');
 };
 
 const formatTime = (t = '') => {
@@ -42,6 +52,7 @@ const formatBedType = (type = '') =>
 
 const cityKey = (p) => {
   const c = (p.city || '').toLowerCase();
+  if (c.includes('cartersville')) return 'cartersville';
   if (c.includes('douglasville')) return 'douglasville';
   if (c.includes('rock hill') || p.marketKey === 'sc') return 'rock-hill';
   return 'college-park';
@@ -62,7 +73,7 @@ ${BASE ? '<meta name="robots" content="noindex, nofollow">' : (canonicalPath ? `
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v=${ASSET_V}">
 ${headExtra}
 </head>
@@ -70,7 +81,7 @@ ${headExtra}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="RTJ Rentals"><img src="/assets/images/rtj-logo-color.svg" alt="RTJ Rentals"></a>
+    <a class="logo" href="/" aria-label="RTJ Rentals"><img src="/assets/images/rtj-logo-color.svg" alt="RTJ Rentals" width="99" height="40"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/#stays"${activeNav === 'stays' ? ' aria-current="page"' : ''}>Stays</a>
       <a href="/solutions/#corporate"${activeNav === 'corporate' ? ' aria-current="page"' : ''}>Corporate</a>
@@ -79,6 +90,8 @@ ${headExtra}
       <a href="/about/"${activeNav === 'about' ? ' aria-current="page"' : ''}>About</a>
       <a href="/reviews/"${activeNav === 'reviews' ? ' aria-current="page"' : ''}>Reviews</a>
       <a href="/contact/"${activeNav === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
+      <a class="nav-mobile-only" href="${brand.phoneHref}">Call ${esc(brand.phone)}</a>
+      <a class="nav-mobile-only nav-mobile-cta btn btn-primary" href="/availability/">Check availability</a>
     </nav>
     <div class="header-cta">
       <a class="phone" href="${brand.phoneHref}">${esc(brand.phone)}</a>
@@ -94,13 +107,14 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="/" aria-label="RTJ Rentals"><img src="/assets/images/rtj-logo-white.svg" alt="RTJ Rentals"></a>
-        <p style="margin-top:12px;">Furnished homes for corporate, relocation, insurance and extended stays in College Park, Douglasville and Rock Hill.</p>
+        <a class="logo" href="/" aria-label="RTJ Rentals"><img src="/assets/images/rtj-logo-white.svg" alt="RTJ Rentals" width="99" height="40"></a>
+        <p style="margin-top:12px;">Furnished homes for corporate, relocation, insurance and extended stays in College Park, Douglasville, Cartersville and Rock Hill.</p>
         <p class="foot-rating">&#9733; ${avgRating} &middot; ${totalReviews} verified guest reviews</p>
       </div>
       <div><h4>Stays</h4><ul>
         <li><a href="/availability-georgia/">Atlanta &amp; College Park, GA</a></li>
         <li><a href="/?city=douglasville#stays">Douglasville, GA</a></li>
+        <li><a href="/?city=cartersville#stays">Cartersville, GA</a></li>
         <li><a href="/availability-south-carolina/">Rock Hill, SC</a></li>
         <li><a href="/availability/">Search all availability</a></li></ul></div>
       <div><h4>Services</h4><ul>
@@ -127,15 +141,20 @@ const listingCardHtml = (p) => {
   const ck = cityKey(p);
   const stAbbr = p.marketKey === 'sc' ? 'SC' : 'GA';
   const typeLabel = p.type || 'Home';
-  const badge = p.isMultiUnit ? '<span class="badge">2 connected units</span>' : (p.beds >= 4 ? '<span class="badge">Family size</span>' : '');
+  const badge = p.bookable === false
+    ? '<span class="badge">New home &middot; By request</span>'
+    : (p.isMultiUnit ? '<span class="badge">2 connected units</span>' : (p.beds >= 4 ? '<span class="badge">Family size</span>' : ''));
   const ratingHtml = p.rating ? `<span class="rating">&#9733; ${Number(p.rating).toFixed(2).replace(/\.00$/, '.0')}</span>` : '';
+  const priceLine = p.bookable === false
+    ? 'Booking by request &middot; <u>request dates</u>'
+    : 'Nightly &amp; monthly rates &middot; <u>see dates</u>';
   return `
         <a class="listing" href="/property/${p.slug}/" data-city="${ck}" data-beds="${p.beds}">
           <figure><img src="${p.photos[0] || ''}" alt="${esc(p.title)}" loading="lazy">${badge}</figure>
           <div class="l-top"><h3>${esc(typeLabel)} in ${esc(p.city)}, ${stAbbr}</h3>${ratingHtml}</div>
           <div class="l-sub">${esc(p.title)}</div>
           <div class="l-sub">${p.beds} bedroom${p.beds === 1 ? '' : 's'} &middot; ${p.baths} bath${p.baths === 1 ? '' : 's'}${p.maxGuests ? ` &middot; Sleeps ${p.maxGuests}` : ''}${p.isMultiUnit ? ' &middot; 2 units' : ''}</div>
-          <div class="l-price">Nightly &amp; monthly rates &middot; <u>see dates</u></div>
+          <div class="l-price">${priceLine}</div>
         </a>`;
 };
 
@@ -159,14 +178,15 @@ const heroSlides = heroSlugs
   .filter(Boolean);
 const storyImg = properties.find((p) => p.slug === 'monthly-stays-pine-ln-extended-stay')?.photos[0] || properties[0]?.photos[0] || '';
 
-// Sort properties so GA airport + Douglasville + Rock Hill read cleanly like redesign-concept
+// Sort properties so GA airport + Douglasville + Cartersville + Rock Hill read cleanly
 const orderedProps = [
   ...properties.filter((p) => cityKey(p) === 'college-park').sort((a, b) => b.beds - a.beds),
   ...properties.filter((p) => cityKey(p) === 'douglasville'),
+  ...properties.filter((p) => cityKey(p) === 'cartersville'),
   ...properties.filter((p) => cityKey(p) === 'rock-hill').sort((a, b) => b.beds - a.beds),
 ];
 
-// 3 centered Location cards (date-first: picks smallest free home for chosen dates & guests, no unit counts shown)
+// Centered Location cards (date-first: picks smallest free home for chosen dates & guests, no unit counts shown)
 const locationCards = [
   {
     cityKey: 'college-park',
@@ -201,15 +221,26 @@ const locationCards = [
     specs: '3 bedrooms · 2 baths · Extended-stay ready',
     rating: '5.0',
   },
+  {
+    cityKey: 'cartersville',
+    maxBeds: 2,
+    href: '/property/cartersville-cassville-rd/',
+    photo: properties.find((p) => p.slug === 'cartersville-cassville-rd')?.photos[0] || '',
+    badge: 'New home',
+    title: 'Cartersville, GA',
+    sub: 'Northwest Georgia · Near I-75',
+    specs: '2 bedrooms · 2.5 baths · Dedicated workspace',
+    rating: null,
+  },
 ];
 
 const locationCardHtml = (loc) => `
-        <a class="listing" href="${loc.href}" data-default-href="${loc.href}" data-img="${loc.photo}" data-city="${loc.cityKey}" data-beds="${loc.maxBeds}">
+        <a class="listing" href="${loc.href}" data-default-href="${loc.href}" data-img="${loc.photo}" data-city="${loc.cityKey}" data-market="${esc(loc.title)}" data-beds="${loc.maxBeds}" data-bookable="${loc.bookable === false ? 'false' : 'true'}">
           <figure><img src="${loc.photo}" alt="${esc(loc.title)}" loading="lazy"><span class="badge">${esc(loc.badge)}</span></figure>
-          <div class="l-top"><h3>${esc(loc.title)}</h3><span class="rating">&#9733; ${loc.rating}</span></div>
+          <div class="l-top"><h3>${esc(loc.title)}</h3>${loc.rating ? `<span class="rating">&#9733; ${loc.rating}</span>` : ''}</div>
           <div class="l-sub">${esc(loc.sub)}</div>
           <div class="l-sub">${esc(loc.specs)}</div>
-          <div class="l-price">Choose dates to check availability</div>
+          <div class="l-price">${loc.bookable === false ? 'New home &middot; <u>request dates &rarr;</u>' : 'Choose dates to check availability'}</div>
         </a>`;
 
 writePage('index.html', layout({
@@ -230,6 +261,7 @@ writePage('index.html', layout({
             <option value="all">Any location</option>
             <option value="College Park">College Park, GA &middot; near ATL</option>
             <option value="Douglasville">Douglasville, GA</option>
+            <option value="Cartersville">Cartersville, GA</option>
             <option value="Rock Hill">Rock Hill, SC</option>
           </select>
         </label>
@@ -238,9 +270,9 @@ writePage('index.html', layout({
         <label class="seg"><span>Who</span>
           <select name="adults" aria-label="Guests">
             ${Array.from({ length: 12 }, (_, i) => {
-              const n = i + 1;
-              return `<option value="${n}"${n === 2 ? ' selected' : ''}>${n} guest${n === 1 ? '' : 's'}</option>`;
-            }).join('')}
+    const n = i + 1;
+    return `<option value="${n}"${n === 2 ? ' selected' : ''}>${n} guest${n === 1 ? '' : 's'}</option>`;
+  }).join('')}
           </select>
         </label>
         <button class="search-go" type="submit" aria-label="Search">
@@ -262,7 +294,7 @@ writePage('index.html', layout({
         <button class="cat" type="button" aria-pressed="false" data-filter="city:college-park"><span aria-hidden="true">&#9992;&#65039;</span>Near ATL airport</button>
         <button class="cat" type="button" aria-pressed="false" data-filter="city:rock-hill"><span aria-hidden="true">&#127795;</span>Rock Hill, SC</button>
         <button class="cat" type="button" aria-pressed="false" data-filter="city:douglasville"><span aria-hidden="true">&#127969;</span>Douglasville, GA</button>
-        <button class="cat" type="button" aria-pressed="false" data-filter="beds:3"><span aria-hidden="true">&#128719;&#65039;</span>3+ bedrooms</button>
+        <button class="cat" type="button" aria-pressed="false" data-filter="city:cartersville"><span aria-hidden="true">&#127968;</span>Cartersville, GA</button>
         <a class="cat" href="/solutions/#insurance"><span aria-hidden="true">&#128737;&#65039;</span>Insurance stays</a>
         <a class="cat" href="/solutions/#corporate"><span aria-hidden="true">&#128188;</span>Corporate</a>
       </nav>
@@ -270,7 +302,7 @@ writePage('index.html', layout({
         ${locationCards.map(locationCardHtml).join('')}
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;">
-        <p class="count" aria-live="polite" style="margin:0;">Showing 3 of 3 locations</p>
+        <p class="count" aria-live="polite" style="margin:0;">Showing ${locationCards.length} of ${locationCards.length} locations</p>
         <a class="link-btn" href="/availability/#browse-all">Or browse all individual homes &rarr;</a>
       </div>
     </div>
@@ -367,12 +399,16 @@ writePage('index.html', layout({
 `,
 }));
 
-// 2. ALL 11 INDIVIDUAL PROPERTY PAGES (redesign-concept layout + live Hospitable Site 3 widget)
+// 2. INDIVIDUAL PROPERTY PAGES (live Hospitable widget for bookable homes; inquiry-only card for bookable: false)
 for (const p of properties) {
   const gallery = p.photos.slice(0, 5);
   const stAbbr = p.marketKey === 'sc' ? 'SC' : 'GA';
   const paragraphs = p.description.split(/\n+/).filter(Boolean);
-  const bookingWidget = `<script src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js" data-site-uuid="${brand.hospitable.bookingSiteUuid}" data-property-id="${p.hospitableId}" data-theme="${brand.hospitable.bookingTheme}"></script>`;
+  const isBookable = p.bookable !== false;
+  const contactHref = `/contact/?market=${encodeURIComponent(p.market || `${p.city}, ${stAbbr}`)}&property=${encodeURIComponent(p.title)}`;
+  const bookingWidget = isBookable
+    ? `<script src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js" data-site-uuid="${brand.hospitable.bookingSiteUuid}" data-property-id="${p.hospitableId}" data-theme="${brand.hospitable.bookingTheme}"></script>`
+    : '';
   const initialAmenities = 10;
 
   const bedrooms = (p.roomDetails || []).filter((r) => Array.isArray(r.beds) && r.beds.length > 0);
@@ -381,10 +417,10 @@ for (const p of properties) {
         <div class="block">
           <h2>Where you'll sleep</h2>
           <div class="sleep">${bedrooms.map((r, i) => {
-            const roomLabel = r.type === 'bedroom' ? `Bedroom ${i + 1}` : formatBedType(r.type || `Space ${i + 1}`);
-            const bedList = r.beds.map((b) => `${b.quantity} ${formatBedType(b.type)}`).join(', ');
-            return `<figure><div class="ph">${esc(roomLabel)}</div><figcaption><b>${esc(roomLabel)}</b><span>${esc(bedList)}</span></figcaption></figure>`;
-          }).join('')}</div>
+      const roomLabel = r.type === 'bedroom' ? `Bedroom ${i + 1}` : formatBedType(r.type || `Space ${i + 1}`);
+      const bedList = r.beds.map((b) => `${b.quantity} ${formatBedType(b.type)}`).join(', ');
+      return `<figure><div class="ph">${esc(roomLabel)}</div><figcaption><b>${esc(roomLabel)}</b><span>${esc(bedList)}</span></figcaption></figure>`;
+    }).join('')}</div>
         </div>`
     : '';
 
@@ -433,11 +469,17 @@ for (const p of properties) {
           </div>
         </div>
 
+        ${isBookable ? `
         <ul class="highlights">
           <li><span aria-hidden="true">&#128273;</span><div><b>Self check-in</b><p>Check yourself in with the smart lock keypad.</p></div></li>
           <li><span aria-hidden="true">&#128188;</span><div><b>Ready for extended &amp; corporate stays</b><p>Fast Wi-Fi, full kitchen, free parking and monthly invoicing available.</p></div></li>
           <li><span aria-hidden="true">&#9742;&#65039;</span><div><b>Direct local support</b><p>Call or text ${esc(brand.phone)} anytime during your stay.</p></div></li>
-        </ul>
+        </ul>` : `
+        <ul class="highlights">
+          <li><span aria-hidden="true">&#128188;</span><div><b>Dedicated workspace</b><p>Desk nook set up for remote work and longer stays.</p></div></li>
+          <li><span aria-hidden="true">&#127969;</span><div><b>Full kitchen &amp; in-unit laundry</b><p>Granite counters, stainless appliances, and free washer and dryer.</p></div></li>
+          <li><span aria-hidden="true">&#9742;&#65039;</span><div><b>Direct local support</b><p>Call or text ${esc(brand.phone)} with your dates and questions.</p></div></li>
+        </ul>`}
 
         <div class="block">
           <h2>About this space</h2>
@@ -455,6 +497,7 @@ for (const p of properties) {
           ${p.features.length > initialAmenities ? `<button id="toggle-amenities" class="btn btn-outline" type="button" data-expanded="false" data-label-show="Show all ${p.features.length} amenities">Show all ${p.features.length} amenities</button>` : ''}
         </div>` : ''}
 
+        ${isBookable ? `
         <div class="block" style="border-bottom:0;">
           <h2>Things to know</h2>
           <div class="know">
@@ -471,20 +514,28 @@ for (const p of properties) {
               <p>Exact cancellation terms shown before checkout. Call ${esc(brand.phone)} for 30+ day or insurance billing.</p>
             </div>
           </div>
-        </div>
+        </div>` : ''}
       </div>
 
+      ${isBookable ? `
       <aside class="book" id="book-direct" aria-label="Book this property">
         <div class="book-price"><b>Check dates &amp; reserve</b><br><span>Direct rate &middot; no platform fees</span></div>
         <div style="margin-top:16px;">${bookingWidget}</div>
         <small>Instant confirmation via Hospitable Direct</small>
-      </aside>
+        <p class="widget-fallback">Calendar not loading? Call <a href="${brand.phoneHref}">${esc(brand.phone)}</a> or <a href="${contactHref}">send an inquiry</a>.</p>
+      </aside>` : `
+      <aside class="book" id="book-direct" aria-label="Request dates for this property">
+        <div class="book-price"><b>Booking by request</b><br><span>New home &middot; direct inquiry</span></div>
+        <p style="margin:14px 0 18px;color:var(--muted);font-size:15px;line-height:1.5;">New home, booking by request: send us your dates and we'll follow up with availability and rates.</p>
+        <a class="btn btn-primary" style="width:100%;text-align:center;" href="${contactHref}">Request these dates &rarr;</a>
+        <small>Or call/text <a href="${brand.phoneHref}">${esc(brand.phone)}</a></small>
+      </aside>`}
     </div>
 
     ${(() => {
-      const others = orderedProps.filter((o) => o.slug !== p.slug && o.marketKey === p.marketKey).slice(0, 4);
-      if (!others.length) return '';
-      return `
+        const others = orderedProps.filter((o) => o.slug !== p.slug && o.marketKey === p.marketKey).slice(0, 4);
+        if (!others.length) return '';
+        return `
     <div class="more-stays">
       <h2>More stays in ${p.marketKey === 'sc' ? 'Rock Hill, SC' : 'Georgia'}</h2>
       <div class="listing-stack">
@@ -498,12 +549,13 @@ for (const p of properties) {
           </a>`).join('')}
       </div>
     </div>`;
-    })()}
+      })()}
   </div>
 
   <div class="bookbar">
-    <div><b>Direct rate</b><br><span>No platform fees</span></div>
-    <a class="btn btn-primary" href="#book-direct">Check dates</a>
+    ${isBookable
+        ? `<div><b>Direct rate</b><br><span>No platform fees</span></div><a class="btn btn-primary" href="#book-direct">Check dates</a>`
+        : `<div><b>Booking by request</b><br><span>New home</span></div><a class="btn btn-primary" href="${contactHref}">Request dates</a>`}
   </div>
 
   <dialog id="photos-dialog" class="photos">
@@ -551,6 +603,7 @@ const availabilityPage = (slug, heading, sub, widgetId, activeTab) => {
       <p class="mps-hint">Pick your check-in and check-out dates below and click <strong>Search</strong> for instant live availability and direct pricing.</p>
       <div class="mps-host">
         <hospitable-direct-mps identifier="${widgetId}" type="custom" full-screen-mode="false"></hospitable-direct-mps>
+        <p class="widget-fallback">Search widget not loading? Browse all homes below, call <a href="${brand.phoneHref}">${esc(brand.phone)}</a>, or <a href="/contact/">contact us</a>.</p>
       </div>
     </div>
   </section>
@@ -568,14 +621,14 @@ const availabilityPage = (slug, heading, sub, widgetId, activeTab) => {
 };
 
 availabilityPage('availability', 'Check availability', 'Search live dates and direct rates across all RTJ Rentals homes in Georgia and South Carolina.', brand.hospitable.searchAllId, 'all');
-availabilityPage('availability-georgia', 'Availability in Georgia', 'Furnished 2-bed, 3-bed, and 4-bed stays in College Park (near ATL Airport) and Douglasville, GA.', brand.hospitable.searchGaId, 'ga');
+availabilityPage('availability-georgia', 'Availability in Georgia', 'Furnished 2-bed, 3-bed, and 4-bed stays in College Park (near ATL Airport), Douglasville, and Cartersville, GA.', brand.hospitable.searchGaId, 'ga');
 availabilityPage('availability-south-carolina', 'Availability in Rock Hill, SC', 'Modern 2-bed condos and 4-bed group suites half a mile from I-77 and 20 minutes from Charlotte.', brand.hospitable.searchScId, 'sc');
 
 // 4. SOLUTIONS PAGE
 writePage('solutions/index.html', layout({
   title: 'Corporate, Insurance & Relocation Housing',
   description: 'Corporate housing, insurance ALE stays, relocation housing, and extended leisure rentals in Atlanta, GA and Rock Hill, SC.',
-  activeNav: 'corporate',
+  activeNav: 'solutions',
   body: `
   <section class="page-hero slim">
     <div class="wrap">
@@ -635,7 +688,7 @@ writePage('about/index.html', layout({
       <div>
         <h2>Temporary living without compromise</h2>
         <p>At the heart of RTJ Rentals is a commitment to making every stay—whether for a week, a month, or a season—defined by comfort, cleanliness, and personal care.</p>
-        <p>We personally oversee our ${properties.length} properties near Atlanta's Hartsfield-Jackson Airport, in Douglasville, and in Rock Hill / greater Charlotte, ensuring fast Wi-Fi, well-equipped kitchens, smooth self check-in, and responsive support.</p>
+        <p>We personally oversee our ${properties.length} properties near Atlanta's Hartsfield-Jackson Airport, in Douglasville, in Cartersville, and in Rock Hill / greater Charlotte, ensuring fast Wi-Fi, well-equipped kitchens, smooth self check-in, and responsive support.</p>
         <div class="actions-row">
           <a class="btn btn-primary" href="/availability/">Check availability</a>
           <a class="btn btn-dark" href="/contact/">Get in touch</a>
@@ -662,7 +715,8 @@ writePage('contact/index.html', layout({
   </section>
   <section style="padding-top:24px;">
     <div class="wrap contact-grid">
-      <form id="inquiry-form" class="contact-form">
+      <form id="inquiry-form" class="contact-form" action="/contact-submit.php" method="post">
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="two-col">
           <label>Full name<input name="name" required placeholder="Your name"></label>
           <label>Email<input name="email" type="email" required placeholder="you@company.com"></label>
@@ -672,7 +726,7 @@ writePage('contact/index.html', layout({
           <label>Stay type<select name="stay_type"><option>Corporate housing</option><option>Insurance housing (ALE)</option><option>Relocation stay</option><option>Extended getaway</option><option>Multi-unit booking</option></select></label>
         </div>
         <div class="two-col">
-          <label>Preferred area<select name="market"><option>College Park / ATL Airport, GA</option><option>Douglasville, GA</option><option>Rock Hill / Charlotte, SC</option><option>Not sure yet</option></select></label>
+          <label>Preferred area<select name="market"><option>College Park / ATL Airport, GA</option><option>Douglasville, GA</option><option>Cartersville, GA</option><option>Rock Hill / Charlotte, SC</option><option>Not sure yet</option></select></label>
           <label>Dates &amp; guests<input name="dates" placeholder="e.g., Jan 15 – Mar 15, 2 guests"></label>
         </div>
         <label>How can we help?<textarea name="message" rows="4" required placeholder="Tell us about your dates, bedroom needs, or billing requirements..."></textarea></label>
@@ -735,8 +789,13 @@ const redirectPairs = [
 
 fs.writeFileSync(path.join(dist, '_redirects'), redirectPairs.map(([f, t]) => `${f} ${t} 301`).join('\n') + '\n', 'utf8');
 
-// Apache .htaccess for Bluehost (real HTTP 301s, HTTPS redirect, leaves /CollegePark/ untouched)
+// Apache .htaccess, PHP contact endpoint, sitemap.xml & robots.txt for Bluehost production
 if (!BASE) {
+  const contactPhpSrc = path.join(root, 'contact-submit.php');
+  if (fs.existsSync(contactPhpSrc)) {
+    fs.copyFileSync(contactPhpSrc, path.join(dist, 'contact-submit.php'));
+  }
+
   const htaccess = [
     'RewriteEngine On',
     '',
@@ -754,13 +813,38 @@ if (!BASE) {
       return `RewriteRule ^${pattern}/?$ ${to} [L,R=301,NE]`;
     }),
     '',
+    '# Baseline security headers',
+    '<IfModule mod_headers.c>',
+    '  Header always set X-Content-Type-Options "nosniff"',
+    '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
+    '  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"',
+    '</IfModule>',
+    '',
   ].join('\n');
   fs.writeFileSync(path.join(dist, '.htaccess'), htaccess, 'utf8');
+
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapPaths.map((p) => `  <url><loc>https://rtjrentals.com${p}</loc><lastmod>${todayIso}</lastmod></url>`),
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    'Sitemap: https://rtjrentals.com/sitemap.xml',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(dist, 'robots.txt'), robotsTxt, 'utf8');
 }
 
 for (const [from, to] of redirectPairs) {
   const rel = from.replace(/^\/+/, '').replace(/\/+$/, '') + '/index.html';
-  writePage(rel, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><title>Redirecting…</title></head><body><p>Redirecting to <a href="${to}">${to}</a>…</p></body></html>`);
+  writePage(rel, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><title>Redirecting…</title></head><body><p>Redirecting to <a href="${to}">${to}</a>…</p></body></html>`, { includeInSitemap: false });
 }
 
 if (BASE) {
@@ -771,7 +855,7 @@ if (BASE) {
       else if (entry.name.endsWith('.html')) {
         let html = fs.readFileSync(full, 'utf8');
         html = html
-          .replace(/(href|src|results-url|data-default-href|data-img)="\/(?!\/)/g, `$1="${BASE}/`)
+          .replace(/(href|src|action|results-url|data-default-href|data-img)="\/(?!\/)/g, `$1="${BASE}/`)
           .replace(/content="0; url=\/(?!\/)/g, `content="0; url=${BASE}/`)
           .replace(/url\('\/(?!\/)/g, `url('${BASE}/`);
         fs.writeFileSync(full, html, 'utf8');
@@ -779,6 +863,31 @@ if (BASE) {
     }
   };
   walkHtml(dist);
+}
+
+// Keep bluehost-cron/units.json in sync with data/site.json (single source of truth for bookable units)
+const bluehostUnitsPath = path.join(root, 'bluehost-cron', 'units.json');
+if (fs.existsSync(path.dirname(bluehostUnitsPath))) {
+  const existingNicknames = new Map();
+  if (fs.existsSync(bluehostUnitsPath)) {
+    try {
+      for (const u of JSON.parse(fs.readFileSync(bluehostUnitsPath, 'utf8'))) {
+        if (u.slug && u.nickname) existingNicknames.set(u.slug, u.nickname);
+      }
+    } catch { }
+  }
+  const syncedUnits = properties
+    .filter((p) => p.bookable !== false)
+    .map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      nickname: p.hospitableNickname || existingNicknames.get(p.slug) || p.title,
+      city: cityKey(p),
+      beds: Number(p.beds) || 2,
+      maxGuests: Number(p.maxGuests) || (Number(p.beds) || 2) * 2,
+      photo: (p.photos && p.photos[0]) || '',
+    }));
+  fs.writeFileSync(bluehostUnitsPath, JSON.stringify(syncedUnits, null, 2) + '\n', 'utf8');
 }
 
 console.log(`Built RTJ Rentals (Claude concept design + live Hospitable engine) -> ${dist} (${properties.length} property pages + 10 core pages + ${redirectPairs.length} redirects${BASE ? `, BASE_PATH=${BASE}` : ''}).`);

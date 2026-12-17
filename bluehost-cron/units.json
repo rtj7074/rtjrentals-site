@@ -106,5 +106,14 @@
     "beds": 2,
     "maxGuests": 6,
     "photo": "/assets/images/extended-stay-furnished-apt-atl-airport-9b/1.jpeg"
+  },
+  {
+    "slug": "cartersville-cassville-rd",
+    "title": "Cartersville Retreat - 2 Bed, 2.5 Bath with Workspace",
+    "nickname": "Cartersville Retreat",
+    "city": "cartersville",
+    "beds": 2,
+    "maxGuests": 6,
+    "photo": "/assets/images/cartersville-cassville-rd/1.webp"
   }
 ]

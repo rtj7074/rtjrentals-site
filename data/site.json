@@ -145,7 +145,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "1445RV"
     },
     {
       "wpId": 19682,
@@ -289,7 +290,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "1449RV"
     },
     {
       "wpId": 19715,
@@ -413,7 +415,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "1453RW"
     },
     {
       "wpId": 19812,
@@ -542,7 +545,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "1457RW"
     },
     {
       "wpId": 19831,
@@ -701,7 +705,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "3553A"
     },
     {
       "wpId": 19867,
@@ -796,7 +801,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "3559A"
     },
     {
       "wpId": 20060,
@@ -962,7 +968,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "Monthly Stays @ Pine Ln"
     },
     {
       "wpId": 20293,
@@ -1069,7 +1076,8 @@
           "private": false
         }
       ],
-      "isMultiUnit": true
+      "isMultiUnit": true,
+      "hospitableNickname": "3553x"
     },
     {
       "wpId": 20324,
@@ -1213,7 +1221,8 @@
           "beds": [],
           "private": true
         }
-      ]
+      ],
+      "hospitableNickname": "3553B"
     },
     {
       "wpId": 20328,
@@ -1374,7 +1383,8 @@
           "private": true
         }
       ],
-      "isMultiUnit": true
+      "isMultiUnit": true,
+      "hospitableNickname": "144XRV"
     },
     {
       "wpId": 20338,
@@ -1514,7 +1524,8 @@
           "private": false
         }
       ],
-      "isMultiUnit": true
+      "isMultiUnit": true,
+      "hospitableNickname": "145XRW"
     },
     {
       "wpId": 0,
@@ -1653,7 +1664,69 @@
         }
       ],
       "rating": 3.9,
-      "reviewCount": 10
+      "reviewCount": 10,
+      "hospitableNickname": "3559B"
+    },
+    {
+      "wpId": null,
+      "hospitableId": "2583013",
+      "hospitableNickname": "Cartersville Retreat",
+      "bookable": true,
+      "slug": "cartersville-cassville-rd",
+      "title": "Cartersville Retreat - 2 Bed, 2.5 Bath with Workspace",
+      "beds": 2,
+      "baths": 2.5,
+      "type": "Home",
+      "city": "Cartersville",
+      "state": "Georgia",
+      "market": "Cartersville, GA",
+      "marketKey": "ga",
+      "maxGuests": 6,
+      "totalBeds": 3,
+      "checkin": "15:00",
+      "checkout": "11:00",
+      "houseRules": {
+        "pets_allowed": false,
+        "smoking_allowed": false,
+        "events_allowed": false,
+        "children_allowed": true,
+        "infants_allowed": true
+      },
+      "photos": [
+        "/assets/images/cartersville-cassville-rd/1.webp",
+        "/assets/images/cartersville-cassville-rd/2.webp",
+        "/assets/images/cartersville-cassville-rd/3.webp",
+        "/assets/images/cartersville-cassville-rd/4.webp",
+        "/assets/images/cartersville-cassville-rd/5.webp",
+        "/assets/images/cartersville-cassville-rd/6.webp",
+        "/assets/images/cartersville-cassville-rd/7.webp",
+        "/assets/images/cartersville-cassville-rd/8.webp",
+        "/assets/images/cartersville-cassville-rd/9.webp",
+        "/assets/images/cartersville-cassville-rd/10.webp",
+        "/assets/images/cartersville-cassville-rd/11.webp",
+        "/assets/images/cartersville-cassville-rd/12.webp",
+        "/assets/images/cartersville-cassville-rd/13.webp",
+        "/assets/images/cartersville-cassville-rd/14.webp",
+        "/assets/images/cartersville-cassville-rd/15.webp"
+      ],
+      "description": "A newly finished 2-bedroom, 2.5-bath home in Cartersville, GA, set up for longer stays. The king suite and a second room with two queen beds sleep up to six. Work from the dedicated desk, cook in the full kitchen with granite counters and stainless appliances, and do laundry in the in-unit washer and dryer. The living room has a large sectional and a wall-mounted smart TV.",
+      "features": [
+        "King bed, 2 queen beds",
+        "Dedicated workspace",
+        "Full kitchen",
+        "Dishwasher",
+        "Microwave",
+        "Keurig coffee maker",
+        "Cooking basics",
+        "Dishes and silverware",
+        "Free washer and dryer (in unit)",
+        "Ceiling fans",
+        "Hangers",
+        "Iron",
+        "TV",
+        "Pack 'n play / travel crib",
+        "Bed linens, towels, shower toiletries"
+      ]
     }
   ],
   "reviews": [

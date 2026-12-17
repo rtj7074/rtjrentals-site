@@ -54,10 +54,14 @@ export function nightsBetween(checkin, checkout) {
   return Math.round(ms / 86400000);
 }
 
+export function filterBookableProperties(properties) {
+  return (properties || []).filter((p) => p.bookable !== false);
+}
+
 // Pure unit matcher (mirrors main.js): smallest free home that fits group & minimum stay
 export function matchLocationUnit(units, blocked, city, checkin, checkout, guests) {
   const nights = nightsBetween(checkin, checkout);
-  const cityUnits = (units || []).filter((u) => u.city === city);
+  const cityUnits = (units || []).filter((u) => u.bookable !== false && u.city === city);
   const fitsGroup = cityUnits
     .filter((u) => u.maxGuests >= guests)
     .sort((a, b) => a.maxGuests - b.maxGuests || a.beds - b.beds);
@@ -74,7 +78,15 @@ export function matchLocationUnit(units, blocked, city, checkin, checkout, guest
   return { unit: meetsMinStay, reason: 'available' };
 }
 
-function modeMinStay(days) {
+export function cityKey(p) {
+  const c = (p?.city || '').toLowerCase();
+  if (c.includes('cartersville')) return 'cartersville';
+  if (c.includes('douglasville')) return 'douglasville';
+  if (c.includes('rock hill') || p?.marketKey === 'sc') return 'rock-hill';
+  return 'college-park';
+}
+
+export function modeMinStay(days) {
   const counts = new Map();
   for (const d of days) {
     const v = Number(d.min_stay || 0);
@@ -124,21 +136,11 @@ async function main() {
   const blocked = {};
   const units = [];
 
-  for (const p of siteData.properties) {
+  for (const p of filterBookableProperties(siteData.properties)) {
+    if (p.bookable === false) continue;
     const match =
-      byName.get(norm(p.title)) ||
-      (p.slug === 'extended-stay-furnished-condo-rock-hill-sc-45' && byName.get(norm('1445RV'))) ||
-      (p.slug === 'cute-condo-in-rock-hill-49' && byName.get(norm('1449RV'))) ||
-      (p.slug === 'cute-condo-in-rock-hill-53' && byName.get(norm('1453RW'))) ||
-      (p.slug === 'cute-condo-in-rock-hill-57' && byName.get(norm('1457RW'))) ||
-      (p.slug === 'adams-apts-5-mins-to-atl-unit-3a' && byName.get(norm('3553A'))) ||
-      (p.slug === 'mins-to-airport-extended-stay-3b' && byName.get(norm('3553B'))) ||
-      (p.slug === 'mins-to-airport-extended-stay-9a' && byName.get(norm('3559A'))) ||
-      (p.slug === 'extended-stay-furnished-apt-atl-airport-9b' && byName.get(norm('3559B'))) ||
-      (p.slug === '4-bedrooms-near-the-atlanta-airport' && byName.get(norm('3553x'))) ||
-      (p.slug === 'suite-14-4-bed-2-bath-condo-suite' && byName.get(norm('144XRV'))) ||
-      (p.slug === 'suite-15-4-bed-2-bath-cute-condo' && byName.get(norm('145XRW'))) ||
-      (p.slug === 'monthly-stays-pine-ln-extended-stay' && byName.get(norm('Monthly Stays @ Pine Ln')));
+      (p.hospitableNickname && byName.get(norm(p.hospitableNickname))) ||
+      byName.get(norm(p.title));
 
     if (!match) {
       throw new Error(`Could not match property "${p.title}" (${p.slug}) in Hospitable API — aborting sync so no unit is falsely marked free.`);
@@ -155,8 +157,7 @@ async function main() {
       .map((d) => d.date);
     const ranges = collapseRanges(unavail);
 
-    const c = (p.city || '').toLowerCase();
-    const loc = c.includes('douglasville') ? 'douglasville' : (c.includes('rock hill') || p.marketKey === 'sc' ? 'rock-hill' : 'college-park');
+    const loc = cityKey(p);
     const minStay = modeMinStay(days);
 
     blocked[p.slug] = ranges;

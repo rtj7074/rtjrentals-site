@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collapseRanges, isRangeFree, matchLocationUnit } from './sync-availability.mjs';
+import { collapseRanges, isRangeFree, matchLocationUnit, filterBookableProperties, cityKey, modeMinStay } from './sync-availability.mjs';
 
 test('collapseRanges splits non-adjacent nights with exclusive end dates', () => {
   const ranges = collapseRanges(['2027-01-01', '2027-01-02', '2027-01-04']);
@@ -53,4 +53,33 @@ test('matchLocationUnit skips a smaller unit whose minStay is too long and picks
   const res = matchLocationUnit(units, blocked, 'rock-hill', '2027-01-20', '2027-01-25', 2);
   assert.equal(res.reason, 'available');
   assert.equal(res.unit?.slug, 'unit-53');
+});
+
+test('inquiry-only (bookable: false) properties are skipped by sync and never returned by matchLocationUnit', () => {
+  const properties = [
+    { slug: 'pine-ln', city: 'Douglasville', bookable: true },
+    { slug: 'cartersville-cassville-rd', city: 'Cartersville', bookable: false },
+  ];
+  const syncable = filterBookableProperties(properties);
+  assert.deepEqual(syncable.map((p) => p.slug), ['pine-ln']);
+
+  const units = [
+    { slug: 'cartersville-cassville-rd', city: 'cartersville', beds: 2, maxGuests: 6, minStay: 1, bookable: false },
+  ];
+  const blocked = { 'cartersville-cassville-rd': [] };
+  const res = matchLocationUnit(units, blocked, 'cartersville', '2027-01-20', '2027-01-25', 2);
+  assert.equal(res.unit, null);
+});
+
+test('cityKey maps all four markets accurately including Cartersville', () => {
+  assert.equal(cityKey({ city: 'Cartersville' }), 'cartersville');
+  assert.equal(cityKey({ city: 'Douglasville' }), 'douglasville');
+  assert.equal(cityKey({ city: 'Rock Hill', marketKey: 'sc' }), 'rock-hill');
+  assert.equal(cityKey({ city: 'College Park' }), 'college-park');
+});
+
+test('modeMinStay returns modal minimum stay with lowest tie-breaker', () => {
+  assert.equal(modeMinStay([{ min_stay: 3 }, { min_stay: 3 }, { min_stay: 7 }]), 3);
+  assert.equal(modeMinStay([{ min_stay: 7 }, { min_stay: 3 }]), 3);
+  assert.equal(modeMinStay([]), 1);
 });
